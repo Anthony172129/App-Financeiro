@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261204c" />
+  <link rel="stylesheet" href="./styles.css?v=20261204d" />
 </head>
 <body>
   <div class="app-shell">
@@ -27,10 +27,9 @@
           <div class="brand-logo" title="Ciclo Financeiro">CF</div>
 
           <div class="brand-right-controls">
-            <div class="sync-status-btn" title="Conta conectada">
+            <div class="sync-status-btn" title="Usuário conectado">
               <span id="firebase-status-dot" class="status-dot"></span>
               <div class="sync-status-content">
-                <span class="sync-status-label">Online</span>
                 <span id="firebase-status-text">Não autenticado</span>
               </div>
             </div>
@@ -40,13 +39,6 @@
               </svg>
             </button>
           </div>
-        </div>
-
-        <div id="user-profile-badge" class="user-profile-badge" style="display: none">
-          <div class="user-profile-info">
-            <span id="user-display-name" class="user-profile-name">Carregando...</span>
-          </div>
-          <button id="user-logout-btn" class="user-logout-btn" title="Sair da conta">Sair</button>
         </div>
 
         <!-- Botão de Instalação do App (PWA — exibido automaticamente quando instalável) -->
@@ -1092,15 +1084,15 @@
             </div>
 
             <div class="settings-hub-grid">
-              <!-- Card 1: Dados do Usuário -->
+              <!-- Card 1: Usuário (engloba Dados do Usuário & Conta + Sair) -->
               <div class="settings-option-card">
                 <div class="settings-option-icon">&#128100;</div>
                 <div class="settings-option-body">
-                  <h4>Dados do Usuário &amp; Conta</h4>
-                  <p>Edite seu nome de exibição, idade, telefone (WhatsApp) ou redefina os lançamentos da sua conta.</p>
+                  <h4>Usuário</h4>
+                  <p>Acesse os dados do usuário e conta ou encerre a sessão no dispositivo.</p>
                 </div>
-                <button type="button" class="btn btn-primary" data-open-settings-sub="settings-profile-subview">
-                  Abrir Dados do Usuário &#8594;
+                <button type="button" class="btn btn-primary" data-open-settings-sub="settings-user-hub-subview">
+                  Abrir Usuário &#8594;
                 </button>
               </div>
 
@@ -1119,7 +1111,46 @@
           </div>
         </div>
 
-        <!-- Sub-view 1: Dados do Usuário -->
+        <!-- Sub-view 1: Categoria Usuário (Dados do Usuário & Conta + Sair) -->
+        <div id="settings-user-hub-subview" class="settings-subview">
+          <div class="panel" style="margin-bottom: 24px">
+            <div class="panel-header">
+              <div class="panel-title">
+                <h3>&#128100; Usuário</h3>
+                <p>Gerencie os dados da sua conta ou encerre sua sessão atual.</p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" data-back-settings-hub>
+                &#8592; Voltar às Configurações
+              </button>
+            </div>
+
+            <div class="settings-hub-grid">
+              <div class="settings-option-card">
+                <div class="settings-option-icon">&#128100;</div>
+                <div class="settings-option-body">
+                  <h4>Dados do Usuário &amp; Conta</h4>
+                  <p>Edite seu nome de exibição, idade, telefone (WhatsApp) ou redefina os lançamentos da sua conta.</p>
+                </div>
+                <button type="button" class="btn btn-primary" data-open-settings-sub="settings-profile-subview">
+                  Abrir Dados do Usuário &#8594;
+                </button>
+              </div>
+
+              <div class="settings-option-card">
+                <div class="settings-option-icon">&#128682;</div>
+                <div class="settings-option-body">
+                  <h4>Sair da Conta</h4>
+                  <p>Encerre sua sessão atual neste dispositivo e volte para a tela de login.</p>
+                </div>
+                <button id="user-logout-btn" type="button" class="btn btn-danger" title="Sair da conta">
+                  Sair
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sub-view 1.1: Dados do Usuário & Conta -->
         <div id="settings-profile-subview" class="settings-subview">
           <div class="panel" style="max-width: 680px">
             <div class="panel-header">
@@ -1127,8 +1158,8 @@
                 <h3>&#128100; Dados do Usuário &amp; Conta</h3>
                 <p>Atualize seu nome, idade e WhatsApp ou gerencie os dados financeiros salvos.</p>
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" data-back-settings-hub>
-                &#8592; Voltar às Configurações
+              <button type="button" class="btn btn-secondary btn-sm" data-open-settings-sub="settings-user-hub-subview">
+                &#8592; Voltar para Usuário
               </button>
             </div>
 
@@ -1702,6 +1733,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=20261204c"></script>
+  <script type="module" src="./app.js?v=20261204d"></script>
 </body>
 </html>

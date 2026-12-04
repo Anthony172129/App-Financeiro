@@ -341,20 +341,20 @@ function showAuthStep(stepName) {
   }
 }
 
+function getDisplayUserName(user, profile) {
+  return (profile && profile.name) || (user && user.displayName) || 'Usuário';
+}
+
 function unlockAuthenticatedApp(user, profile) {
   const overlay = document.getElementById('auth-overlay');
-  const badge = document.getElementById('user-profile-badge');
-  const nameEl = document.getElementById('user-display-name');
   const firebaseStatusDot = document.getElementById('firebase-status-dot');
   const firebaseStatusText = document.getElementById('firebase-status-text');
 
   overlay.classList.add('hidden');
-  badge.style.display = 'flex';
-  const displayName = (profile && profile.name) || user.displayName || 'Usuário';
-  nameEl.textContent = displayName;
+  const displayName = getDisplayUserName(user, profile);
 
-  firebaseStatusDot.classList.add('connected');
-  firebaseStatusText.textContent = user.email || '';
+  if (firebaseStatusDot) firebaseStatusDot.classList.add('connected');
+  if (firebaseStatusText) firebaseStatusText.textContent = displayName;
 
   state = authService.loadUserData(user.uid, getInitialSeedData());
   state.fontSettings = { ...DEFAULT_FONT_SETTINGS, ...(state.fontSettings || loadCachedFontSettings()) };
@@ -366,7 +366,6 @@ function unlockAuthenticatedApp(user, profile) {
 
 function handleAuthChange(user, profile) {
   const overlay = document.getElementById('auth-overlay');
-  const badge = document.getElementById('user-profile-badge');
   const firebaseStatusDot = document.getElementById('firebase-status-dot');
   const firebaseStatusText = document.getElementById('firebase-status-text');
 
@@ -390,9 +389,8 @@ function handleAuthChange(user, profile) {
   } else {
     overlay.classList.remove('hidden');
     showAuthStep('login');
-    badge.style.display = 'none';
-    firebaseStatusDot.classList.remove('connected');
-    firebaseStatusText.textContent = 'Não autenticado';
+    if (firebaseStatusDot) firebaseStatusDot.classList.remove('connected');
+    if (firebaseStatusText) firebaseStatusText.textContent = 'Não autenticado';
   }
 }
 
@@ -2274,11 +2272,11 @@ function updateFirebaseStatusBadge() {
   const dot = document.getElementById('firebase-status-dot');
   const label = document.getElementById('firebase-status-text');
   if (activeUser) {
-    dot.classList.add('connected');
-    label.textContent = activeUser.email || '';
+    if (dot) dot.classList.add('connected');
+    if (label) label.textContent = getDisplayUserName(activeUser, activeProfile);
   } else {
-    dot.classList.remove('connected');
-    label.textContent = 'Não autenticado';
+    if (dot) dot.classList.remove('connected');
+    if (label) label.textContent = 'Não autenticado';
   }
 }
 
@@ -2678,6 +2676,7 @@ function initApp() {
       const settingsSec = document.getElementById('settings-view');
       if (settingsSec && settingsSec.classList.contains('active')) {
         switchTab(lastActiveTabBeforeSettings || 'overview-view');
+        openSettingsBtn.blur();
       } else {
         populateSettingsData();
         openSettingsSubview('settings-hub');
@@ -2754,7 +2753,7 @@ function initApp() {
       try {
         const updated = await authService.updateUserProfile({ name, age, phone });
         activeProfile = updated;
-        document.getElementById('user-display-name').textContent = updated.name;
+        updateFirebaseStatusBadge();
         settingsFeedback.textContent = 'Dados e configurações salvos com sucesso!';
         settingsFeedback.style.color = 'var(--emerald)';
       } catch (err) {
