@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261204a" />
+  <link rel="stylesheet" href="./styles.css?v=20261204b" />
 </head>
 <body>
   <div class="app-shell">
@@ -59,32 +59,11 @@
           <span>Instalar App</span>
         </button>
 
-        <!-- Botão de Menu Colapsável de Seleção de Seções (Mobile & Tablet) -->
-        <button id="mobile-nav-collapse-btn" type="button" class="mobile-nav-collapse-btn" aria-expanded="false" aria-controls="sidebar-nav-collapsible">
-          <div class="mobile-nav-current">
-            <span id="mobile-nav-active-icon" class="nav-custom-icon nav-icon-overview">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a10 10 0 0 1 10 10h-8a2 2 0 0 1-2-2V2z" />
-                <path d="M21.17 15.89A10 10 0 1 1 8.11 2.83" />
-                <circle cx="12" cy="12" r="3" />
-              </svg>
-            </span>
-            <div class="mobile-nav-labels">
-              <span class="mobile-nav-eyebrow">Seção Atual (Toque para abrir menu)</span>
-              <strong id="mobile-nav-active-title">Ciclo do Dinheiro</strong>
-            </div>
-          </div>
-          <span class="mobile-nav-chevron" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
-
-        <div id="sidebar-nav-collapsible" class="sidebar-nav-collapsible">
+        <!-- Barra de Navegação (Sidebar no Desktop / Tab Bar fixa no Mobile) -->
+        <nav id="sidebar-nav-collapsible" class="sidebar-nav-tabbar" aria-label="Navegação principal">
           <ul class="nav-menu">
             <li>
-              <button id="nav-overview-btn" class="nav-btn active" data-target="overview-view">
+              <button id="nav-overview-btn" class="nav-btn active" data-target="overview-view" aria-current="page">
                 <span class="nav-custom-icon nav-icon-overview">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 2a10 10 0 0 1 10 10h-8a2 2 0 0 1-2-2V2z" />
@@ -165,7 +144,7 @@
               </button>
             </li>
           </ul>
-        </div>
+        </nav>
       </div>
     </aside>
 
@@ -1692,6 +1671,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=20261204a"></script>
+  <script type="module" src="./app.js?v=20261204b"></script>
 </body>
 </html>

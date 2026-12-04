@@ -1860,14 +1860,7 @@ function closeFormDrawer() {
   }, 310);
 }
 
-function collapseMobileNavMenu() {
-  const collapsible = document.getElementById('sidebar-nav-collapsible');
-  const toggleBtn = document.getElementById('mobile-nav-collapse-btn');
-  if (collapsible) collapsible.classList.remove('open');
-  if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
-}
-
-// Navigation Tab Switcher (Com Fade Out da seção atual + Fade In da nova seção + Fechamento automático do menu mobile)
+// Navigation Tab Switcher (Com Fade Out da seção atual + Fade In da nova seção)
 function switchTab(targetId) {
   if (!targetId) return;
   if (targetId !== 'settings-view') {
@@ -1875,24 +1868,18 @@ function switchTab(targetId) {
   }
 
   document.querySelectorAll('.nav-btn').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-target') === targetId);
+    const isActive = btn.getAttribute('data-target') === targetId;
+    btn.classList.toggle('active', isActive);
+    if (isActive) {
+      btn.setAttribute('aria-current', 'page');
+    } else {
+      btn.removeAttribute('aria-current');
+    }
   });
   const gearBtn = document.getElementById('open-settings-btn');
   if (gearBtn) {
     gearBtn.classList.toggle('active', targetId === 'settings-view');
   }
-
-  // Atualiza cabeçalho do menu colapsável mobile com o ícone e nome personalizados da seção
-  const meta = SECTION_META_MAP[targetId] || SECTION_META_MAP['overview-view'];
-  const activeTitleEl = document.getElementById('mobile-nav-active-title');
-  const activeIconEl = document.getElementById('mobile-nav-active-icon');
-  if (activeTitleEl) activeTitleEl.textContent = meta.title;
-  if (activeIconEl) {
-    activeIconEl.className = `nav-custom-icon ${meta.iconClass}`;
-    activeIconEl.innerHTML = meta.svg;
-  }
-
-  collapseMobileNavMenu();
 
   const currentSec = document.querySelector('.view-section.active');
   const targetSec = document.getElementById(targetId);
@@ -2329,16 +2316,6 @@ function initApp() {
       }
     });
   });
-
-  // Menu de seleção de seções colapsável (Mobile & Tablet)
-  const mobileNavCollapseBtn = document.getElementById('mobile-nav-collapse-btn');
-  const sidebarNavCollapsible = document.getElementById('sidebar-nav-collapsible');
-  if (mobileNavCollapseBtn && sidebarNavCollapsible) {
-    mobileNavCollapseBtn.addEventListener('click', () => {
-      const isOpen = sidebarNavCollapsible.classList.toggle('open');
-      mobileNavCollapseBtn.setAttribute('aria-expanded', String(isOpen));
-    });
-  }
 
   // Modal Global de Confirmação nas Decisões
   const decisionBackdrop = document.getElementById('decision-confirm-backdrop');
