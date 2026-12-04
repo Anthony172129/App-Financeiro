@@ -1111,63 +1111,45 @@ function renderDueScheduleCards(summary) {
 
 let cycleBoxTransitionTimer = null;
 
-// Alterna as "caixas" de Ciclo do Dinheiro: são clicáveis e só a caixa selecionada abre (com fade in / fade out)
-function toggleCycleBox(boxId) {
-  const targetBox = document.getElementById(boxId);
-  if (!targetBox) return;
+// Alterna as "Top Tabs" em Ciclo do Dinheiro com transição suave (fade out / fade in)
+function selectCycleTab(tabId) {
+  const targetPanel = document.getElementById(tabId);
+  if (!targetPanel) return;
 
-  const isAlreadyOpen = targetBox.classList.contains('open');
-  const currentOpenBox = document.querySelector('#overview-view .overview-topic-box.open');
+  document.querySelectorAll('.cycle-top-tab').forEach((btn) => {
+    const isSelected = btn.getAttribute('data-cycle-tab') === tabId;
+    btn.classList.toggle('active', isSelected);
+    btn.setAttribute('aria-selected', String(isSelected));
+    if (isSelected) {
+      btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  });
+
+  const currentActivePanel = document.querySelector('#overview-view .overview-topic-box.active');
+  if (currentActivePanel === targetPanel) return;
 
   if (cycleBoxTransitionTimer) {
     clearTimeout(cycleBoxTransitionTimer);
     cycleBoxTransitionTimer = null;
   }
 
-  const closeBoxWithFade = (boxEl, onDone) => {
-    const body = boxEl.querySelector('.topic-box-body');
-    const trigger = boxEl.querySelector('.topic-box-trigger');
-    if (trigger) trigger.setAttribute('aria-expanded', 'false');
-    if (body) {
-      body.classList.remove('box-fading-in');
-      body.classList.add('box-fading-out');
-      cycleBoxTransitionTimer = setTimeout(() => {
-        body.classList.remove('box-fading-out');
-        boxEl.classList.remove('open');
-        if (onDone) onDone();
-      }, 170);
-    } else {
-      boxEl.classList.remove('open');
-      if (onDone) onDone();
-    }
-  };
-
-  const openBoxWithFade = (boxEl) => {
-    const body = boxEl.querySelector('.topic-box-body');
-    const trigger = boxEl.querySelector('.topic-box-trigger');
-    boxEl.classList.add('open');
-    if (trigger) trigger.setAttribute('aria-expanded', 'true');
-    if (body) {
-      body.classList.remove('box-fading-out');
-      body.classList.add('box-fading-in');
-      cycleBoxTransitionTimer = setTimeout(() => {
-        body.classList.remove('box-fading-in');
-        cycleBoxTransitionTimer = null;
-      }, 240);
-    }
-  };
-
-  if (isAlreadyOpen) {
-    closeBoxWithFade(targetBox);
-    return;
-  }
-
-  if (currentOpenBox && currentOpenBox !== targetBox) {
-    closeBoxWithFade(currentOpenBox, () => {
-      openBoxWithFade(targetBox);
+  const showTargetPanel = () => {
+    document.querySelectorAll('#overview-view .overview-topic-box').forEach((panel) => {
+      panel.classList.remove('active', 'box-fading-out', 'box-fading-in');
     });
+    targetPanel.classList.add('active', 'box-fading-in');
+    cycleBoxTransitionTimer = setTimeout(() => {
+      targetPanel.classList.remove('box-fading-in');
+      cycleBoxTransitionTimer = null;
+    }, 230);
+  };
+
+  if (currentActivePanel) {
+    currentActivePanel.classList.remove('box-fading-in');
+    currentActivePanel.classList.add('box-fading-out');
+    cycleBoxTransitionTimer = setTimeout(showTargetPanel, 150);
   } else {
-    openBoxWithFade(targetBox);
+    showTargetPanel();
   }
 }
 
@@ -2302,18 +2284,11 @@ function updateFirebaseStatusBadge() {
 
 // Setup Event Listeners
 function initApp() {
-  // Caixas clicáveis em Ciclo do Dinheiro (só a caixa selecionada abre)
-  document.querySelectorAll('[data-toggle-cycle-box]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const boxId = trigger.getAttribute('data-toggle-cycle-box');
-      if (boxId) toggleCycleBox(boxId);
-    });
-    trigger.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        const boxId = trigger.getAttribute('data-toggle-cycle-box');
-        if (boxId) toggleCycleBox(boxId);
-      }
+  // Top Tabs em Ciclo do Dinheiro
+  document.querySelectorAll('[data-cycle-tab]').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', () => {
+      const tabId = tabBtn.getAttribute('data-cycle-tab');
+      if (tabId) selectCycleTab(tabId);
     });
   });
 
