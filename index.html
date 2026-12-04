@@ -2,13 +2,21 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f1419" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Ciclo Financeiro" />
   <title>Ciclo Financeiro — Controle de Entradas, Pix, Cartões e Dívidas</title>
   <meta name="description" content="Aplicativo web completo para controle financeiro pessoal: visualize o ciclo do seu dinheiro em gráfico de pizza, gerencie cartões de crédito, faturas, gastos no Pix e dívidas com sincronização Firebase." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261119b" />
+  <link rel="stylesheet" href="./styles.css?v=20261204a" />
 </head>
 <body>
   <div class="app-shell">
@@ -40,6 +48,16 @@
           </div>
           <button id="user-logout-btn" class="user-logout-btn" title="Sair da conta">Sair</button>
         </div>
+
+        <!-- Botão de Instalação do App (PWA — exibido automaticamente quando instalável) -->
+        <button id="pwa-install-btn" type="button" class="pwa-install-btn" style="display: none" title="Instalar Ciclo Financeiro no dispositivo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Instalar App</span>
+        </button>
 
         <!-- Botão de Menu Colapsável de Seleção de Seções (Mobile & Tablet) -->
         <button id="mobile-nav-collapse-btn" type="button" class="mobile-nav-collapse-btn" aria-expanded="false" aria-controls="sidebar-nav-collapsible">
@@ -1674,6 +1692,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=20261119b"></script>
+  <script type="module" src="./app.js?v=20261204a"></script>
 </body>
 </html>

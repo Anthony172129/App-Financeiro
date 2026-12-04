@@ -3288,6 +3288,60 @@ function initApp() {
   });
 
   renderAll();
+  setupPWA();
+}
+
+function setupPWA() {
+  // Registra o Service Worker para habilitar instalação como App (PWA) no Google Chrome
+  if ('serviceWorker' in navigator) {
+    const registerSW = () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+        console.warn('Falha ao registrar Service Worker:', err);
+      });
+    };
+    if (document.readyState === 'complete') {
+      registerSW();
+    } else {
+      window.addEventListener('load', registerSW, { once: true });
+    }
+  }
+
+  const installBtn = document.getElementById('pwa-install-btn');
+  if (!installBtn) return;
+
+  const isStandalone =
+    window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  if (isStandalone) {
+    installBtn.style.display = 'none';
+    return;
+  }
+
+  let deferredInstallPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    installBtn.style.display = 'inline-flex';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    try {
+      await deferredInstallPrompt.userChoice;
+    } catch (_) {
+      // Ignora cancelamento
+    }
+    deferredInstallPrompt = null;
+    installBtn.style.display = 'none';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    installBtn.style.display = 'none';
+  });
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
