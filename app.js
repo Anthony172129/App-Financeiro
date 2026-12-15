@@ -173,22 +173,73 @@ function applyColorSettings(colorCfg) {
   });
 }
 
+const CATEGORY_ICON_SVGS = {
+  box: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+  home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
+  coffee: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>',
+  car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
+  plane: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+  sparkles: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+  gamepad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15.5" cy="11" r="1"/><circle cx="17.5" cy="13" r="1"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',
+  book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  grad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  laptop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>',
+  wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>',
+  card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
+  bank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>',
+  file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>',
+  droplet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+  tag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>'
+};
+
+const LEGACY_EMOJI_TO_ICON_KEY = {
+  '\u{1F4E6}': 'box', '\u{1F3E0}': 'home', '\u{1F4A1}': 'bolt', '\u{1F6D2}': 'cart',
+  '\u{1F354}': 'coffee', '\u{1F355}': 'coffee', '\u2615': 'coffee', '\u{1F697}': 'car',
+  '\u26FD': 'car', '\u{1F68C}': 'car', '\u2708\uFE0F': 'plane', '\u2708': 'plane',
+  '\u{1F389}': 'sparkles', '\u{1F3AE}': 'gamepad', '\u{1F48A}': 'heart', '\u{1F3E5}': 'heart',
+  '\u{1F3CB}\uFE0F': 'heart', '\u{1F3CB}': 'heart', '\u{1F4DA}': 'book', '\u{1F393}': 'grad',
+  '\u{1F455}': 'bag', '\u{1F487}': 'sparkles', '\u{1F4BB}': 'laptop', '\u{1F4F1}': 'phone',
+  '\u{1F310}': 'globe', '\u{1F436}': 'heart', '\u{1F381}': 'gift', '\u{1F6E0}\uFE0F': 'wrench',
+  '\u{1F6E0}': 'wrench', '\u{1F511}': 'key', '\u{1F4B3}': 'card', '\u{1F3E6}': 'bank',
+  '\u{1F4C4}': 'file', '\u26A1': 'bolt', '\u{1F4A7}': 'droplet'
+};
+
+function resolveCategoryIconKey(iconOrEmoji) {
+  if (!iconOrEmoji) return 'box';
+  if (CATEGORY_ICON_SVGS[iconOrEmoji]) return iconOrEmoji;
+  return LEGACY_EMOJI_TO_ICON_KEY[iconOrEmoji.trim()] || 'box';
+}
+
+function getCategoryIconSvg(iconOrEmoji) {
+  return CATEGORY_ICON_SVGS[resolveCategoryIconKey(iconOrEmoji)] || CATEGORY_ICON_SVGS.box;
+}
+
+function stripEmojisFromText(str) {
+  return String(str || '')
+    .replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F]/gu, '')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
+
 const DEFAULT_EXPENSE_CATEGORIES = [
-  { id: 'cat-moradia', name: 'Moradia / Aluguel', emoji: '🏠' },
-  { id: 'cat-contas', name: 'Contas Fixas (Luz, Água, Net)', emoji: '💡' },
-  { id: 'cat-alimentacao', name: 'Alimentação / Mercado', emoji: '🛒' },
-  { id: 'cat-transporte', name: 'Transporte / Uber / Combustível', emoji: '🚗' },
-  { id: 'cat-lazer', name: 'Lazer / Saídas', emoji: '🎉' },
-  { id: 'cat-saude', name: 'Saúde', emoji: '💊' },
-  { id: 'cat-outros', name: 'Outros', emoji: '📦' }
+  { id: 'cat-moradia', name: 'Moradia / Aluguel', emoji: 'home' },
+  { id: 'cat-contas', name: 'Contas Fixas (Luz, Água, Net)', emoji: 'bolt' },
+  { id: 'cat-alimentacao', name: 'Alimentação / Mercado', emoji: 'cart' },
+  { id: 'cat-transporte', name: 'Transporte / Uber / Combustível', emoji: 'car' },
+  { id: 'cat-lazer', name: 'Lazer / Saídas', emoji: 'sparkles' },
+  { id: 'cat-saude', name: 'Saúde', emoji: 'heart' },
+  { id: 'cat-outros', name: 'Outros', emoji: 'box' }
 ];
 
-const AVAILABLE_CATEGORY_EMOJIS = [
-  '📦', '🏠', '💡', '🛒', '🍔', '🍕', '☕', '🚗',
-  '⛽', '🚌', '✈️', '🎉', '🎮', '💊', '🏥', '🏋️',
-  '📚', '🎓', '👕', '💇', '💻', '📱', '🌐', '🐶',
-  '🎁', '🛠️', '🔑', '💳', '🏦', '📄', '⚡', '💧'
-];
+const AVAILABLE_CATEGORY_ICONS = Object.keys(CATEGORY_ICON_SVGS);
 
 const getDefaultExpenseCategories = () => DEFAULT_EXPENSE_CATEGORIES.map((c) => ({ ...c }));
 
@@ -218,7 +269,7 @@ let pendingAuthFlow = false;
 let currentVerificationCode = '';
 let forgotPasswordCodeVerified = false;
 let editingCategoryId = null;
-let selectedCategoryEmoji = '📦';
+let selectedCategoryEmoji = 'box';
 
 // Service de Autenticação e Firestore
 const authService = new FinanceAuthAndStorageService(
@@ -1065,14 +1116,15 @@ function renderDueScheduleCards(summary) {
         <div class="kpi-top">
           <span class="schedule-card-type">
             ${item.isUrgent ? '<span class="due-exclamation-badge" title="Próximo do vencimento ou em atraso!">!</span>' : ''}
-            ${item.typeLabel}
+            ${stripEmojisFromText(item.typeLabel)}
           </span>
           <div class="kpi-icon ${item.isUrgent ? 'urgent' : item.iconClass}">${item.icon}</div>
         </div>
         <div class="schedule-card-title" title="${item.title}">${item.title}</div>
         <div class="kpi-value ${item.isUrgent ? 'schedule-value-urgent' : ''}">${formatBRL(item.amount)}</div>
         <div class="schedule-card-date ${item.isUrgent ? 'schedule-date-urgent' : ''}">
-          &#128197; ${item.dateText}
+          <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          <span>${item.dateText}</span>
         </div>
         <div class="kpi-sub schedule-card-footer">
           <span>${item.extraSub}</span>
@@ -1409,6 +1461,7 @@ function renderOverview(summary) {
   }
 
   const tbody = document.getElementById('recent-movements-tbody');
+  if (!tbody) return;
   if (movements.length === 0) {
     tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Nenhuma movimentação registrada neste mês.</td></tr>`;
   } else {
@@ -1418,7 +1471,7 @@ function renderOverview(summary) {
       <tr>
         <td><strong>${m.description}</strong></td>
         <td><span class="tag ${m.tagClass}">${m.kind}</span></td>
-        <td>${m.category || '-'}</td>
+        <td>${stripEmojisFromText(m.category) || '-'}</td>
         <td style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-secondary)">${m.date ? m.date.split('-').reverse().join('/') : '-'}</td>
         <td class="${m.sign === '+' ? 'amount-positive' : 'amount-negative'}">${m.sign} ${formatBRL(m.amount)}</td>
       </tr>
@@ -1679,7 +1732,7 @@ function renderPixAndIncomesView(summary) {
         <tr>
           <td>
             <strong>${inc.description}</strong>
-            <div style="font-size: 0.74rem; color: var(--text-secondary)">&#128260; ${inc.rule} ${status}</div>
+            <div class="recurring-inline-meta"><svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg><span>${inc.rule} ${status}</span></div>
           </td>
           <td><span class="tag recurring">${inc.category} fixo</span></td>
           <td style="font-family: var(--font-mono); font-size: 0.82rem">${dateStr}</td>
@@ -1963,12 +2016,19 @@ function closeFormDrawer() {
   }, 310);
 }
 
-// Navigation Tab Switcher (Com Fade Out da seção atual + Fade In da nova seção)
-function switchTab(targetId) {
-  if (!targetId) return;
-  if (targetId !== 'settings-view') {
-    lastActiveTabBeforeSettings = targetId;
+function syncTopbarHeight() {
+  const topbar = document.getElementById('app-topbar');
+  if (!topbar) return;
+  const h = Math.ceil(topbar.getBoundingClientRect().height);
+  if (h > 0) {
+    document.documentElement.style.setProperty('--topbar-height', `${h}px`);
   }
+}
+
+// Navigation Tab Switcher (Com Fade Out da seção atual + Fade In da nova seção + Atualização da Topbar)
+function switchTab(targetId) {
+  if (!targetId || targetId === 'settings-view') return;
+  lastActiveTabBeforeSettings = targetId;
 
   document.querySelectorAll('.nav-btn').forEach((btn) => {
     const isActive = btn.getAttribute('data-target') === targetId;
@@ -1979,10 +2039,25 @@ function switchTab(targetId) {
       btn.removeAttribute('aria-current');
     }
   });
-  const gearBtn = document.getElementById('open-settings-btn');
-  if (gearBtn) {
-    gearBtn.classList.toggle('active', targetId === 'settings-view');
+
+  // Atualiza título da Topbar conforme a Nav ativa
+  const meta = SECTION_META_MAP[targetId] || SECTION_META_MAP['overview-view'];
+  const topbarTitleEl = document.getElementById('topbar-nav-title');
+  if (topbarTitleEl && meta) {
+    topbarTitleEl.textContent = meta.title;
   }
+
+  // Exibe as Top Tabs na Topbar apenas quando a Nav ativa possui Top Tabs (Ciclo)
+  const topbarTabsRow = document.getElementById('topbar-tabs-row');
+  const appShell = document.querySelector('.app-shell');
+  const hasTopTabs = targetId === 'overview-view';
+  if (topbarTabsRow) {
+    topbarTabsRow.style.display = hasTopTabs ? '' : 'none';
+  }
+  if (appShell) {
+    appShell.classList.toggle('has-topbar-tabs', hasTopTabs);
+  }
+  requestAnimationFrame(syncTopbarHeight);
 
   const currentSec = document.querySelector('.view-section.active');
   const targetSec = document.getElementById(targetId);
@@ -2231,21 +2306,19 @@ function ensureExpenseCategories() {
 }
 
 function formatCategoryOptionLabel(cat) {
-  const emoji = (cat.emoji || '📦').trim();
-  const name = (cat.name || 'Outros').trim();
-  return `${emoji} ${name}`;
+  return stripEmojisFromText(cat.name || 'Outros') || 'Outros';
 }
 
 function resetCategoryFormState() {
   editingCategoryId = null;
-  selectedCategoryEmoji = '📦';
+  selectedCategoryEmoji = 'box';
   const emojiSpan = document.getElementById('cat-selected-emoji');
   const nameInput = document.getElementById('cat-name-input');
   const saveBtn = document.getElementById('save-category-btn');
   const cancelBtn = document.getElementById('cancel-edit-category-btn');
   const palette = document.getElementById('cat-emoji-palette');
   const titleEl = document.getElementById('category-manager-title');
-  if (emojiSpan) emojiSpan.textContent = selectedCategoryEmoji;
+  if (emojiSpan) emojiSpan.innerHTML = getCategoryIconSvg(selectedCategoryEmoji);
   if (nameInput) nameInput.value = '';
   if (saveBtn) saveBtn.textContent = '+ Adicionar Categoria';
   if (cancelBtn) cancelBtn.style.display = 'none';
@@ -2260,8 +2333,9 @@ function renderExpenseCategoriesDropdownAndManager() {
   const paletteEl = document.getElementById('cat-emoji-palette');
   const emojiSpan = document.getElementById('cat-selected-emoji');
 
+  const activeIconKey = resolveCategoryIconKey(selectedCategoryEmoji);
   if (emojiSpan) {
-    emojiSpan.textContent = selectedCategoryEmoji || '📦';
+    emojiSpan.innerHTML = getCategoryIconSvg(activeIconKey);
   }
 
   if (selectEl) {
@@ -2278,14 +2352,14 @@ function renderExpenseCategoriesDropdownAndManager() {
   }
 
   if (paletteEl) {
-    paletteEl.innerHTML = AVAILABLE_CATEGORY_EMOJIS.map(
-      (em) =>
-        `<button type="button" class="cat-emoji-option ${em === selectedCategoryEmoji ? 'selected' : ''}" data-pick-cat-emoji="${em}">${em}</button>`
+    paletteEl.innerHTML = AVAILABLE_CATEGORY_ICONS.map(
+      (iconKey) =>
+        `<button type="button" class="cat-emoji-option ${iconKey === activeIconKey ? 'selected' : ''}" data-pick-cat-emoji="${iconKey}" title="${iconKey}">${CATEGORY_ICON_SVGS[iconKey]}</button>`
     ).join('');
     paletteEl.querySelectorAll('[data-pick-cat-emoji]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        selectedCategoryEmoji = btn.getAttribute('data-pick-cat-emoji') || '📦';
-        if (emojiSpan) emojiSpan.textContent = selectedCategoryEmoji;
+        selectedCategoryEmoji = btn.getAttribute('data-pick-cat-emoji') || 'box';
+        if (emojiSpan) emojiSpan.innerHTML = getCategoryIconSvg(selectedCategoryEmoji);
         paletteEl.style.display = 'none';
         renderExpenseCategoriesDropdownAndManager();
       });
@@ -2298,8 +2372,8 @@ function renderExpenseCategoriesDropdownAndManager() {
         (cat) => `
         <div class="manage-category-item">
           <div class="manage-category-label" title="${formatCategoryOptionLabel(cat)}">
-            <span class="manage-category-emoji">${cat.emoji || '📦'}</span>
-            <span>${cat.name}</span>
+            <span class="manage-category-emoji">${getCategoryIconSvg(cat.emoji)}</span>
+            <span>${formatCategoryOptionLabel(cat)}</span>
           </div>
           <div class="manage-category-actions">
             <button type="button" class="btn btn-secondary btn-sm" data-edit-exp-cat="${cat.id}" style="padding: 4px 8px; font-size: 0.74rem">
@@ -2320,19 +2394,19 @@ function renderExpenseCategoriesDropdownAndManager() {
         const target = categories.find((c) => c.id === catId);
         if (!target) return;
         editingCategoryId = target.id;
-        selectedCategoryEmoji = target.emoji || '📦';
+        selectedCategoryEmoji = resolveCategoryIconKey(target.emoji);
         const nameInput = document.getElementById('cat-name-input');
         const saveBtn = document.getElementById('save-category-btn');
         const cancelBtn = document.getElementById('cancel-edit-category-btn');
         const titleEl = document.getElementById('category-manager-title');
-        if (emojiSpan) emojiSpan.textContent = selectedCategoryEmoji;
+        if (emojiSpan) emojiSpan.innerHTML = getCategoryIconSvg(selectedCategoryEmoji);
         if (nameInput) {
-          nameInput.value = target.name || '';
+          nameInput.value = formatCategoryOptionLabel(target);
           nameInput.focus();
         }
         if (saveBtn) saveBtn.textContent = 'Salvar Edição';
         if (cancelBtn) cancelBtn.style.display = '';
-        if (titleEl) titleEl.textContent = `Editando: ${target.emoji || '📦'} ${target.name}`;
+        if (titleEl) titleEl.textContent = `Editando: ${formatCategoryOptionLabel(target)}`;
         renderExpenseCategoriesDropdownAndManager();
       });
     });
@@ -2520,6 +2594,31 @@ function initApp() {
 
   // Caixas KPI como Dropdown + Pré-visualização flutuante no Hover
   setupKpiDropdownsAndHover();
+
+  // Botão "Menu" na Sidebar (Expandir / Recolher exibindo apenas ícones)
+  const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+  const appShellEl = document.querySelector('.app-shell');
+  const SIDEBAR_COLLAPSED_KEY = 'cf_sidebar_collapsed';
+  if (sidebarToggleBtn && appShellEl) {
+    const applySidebarCollapsed = (collapsed) => {
+      appShellEl.classList.toggle('sidebar-collapsed', collapsed);
+      sidebarToggleBtn.setAttribute('aria-expanded', String(!collapsed));
+    };
+    const savedCollapsed = localStorage.getItem(SIDEBAR_COLLAPSED_KEY) === 'true';
+    applySidebarCollapsed(savedCollapsed);
+    sidebarToggleBtn.addEventListener('click', () => {
+      const next = !appShellEl.classList.contains('sidebar-collapsed');
+      applySidebarCollapsed(next);
+      try {
+        localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(next));
+      } catch (_) {}
+      sidebarToggleBtn.blur();
+    });
+  }
+
+  // Sincroniza altura real da Topbar ao carregar e redimensionar
+  syncTopbarHeight();
+  window.addEventListener('resize', syncTopbarHeight, { passive: true });
 
   // Modal Global de Confirmação nas Decisões
   const decisionBackdrop = document.getElementById('decision-confirm-backdrop');
@@ -2902,19 +3001,61 @@ function initApp() {
   applyFontSettings(state.fontSettings);
   applyColorSettings(state.colorSettings);
 
+  const settingsDropdown = document.getElementById('settings-view');
+  const closeSettingsDropdownBtn = document.getElementById('close-settings-dropdown-btn');
+
+  const closeSettingsDropdown = () => {
+    if (!settingsDropdown || !settingsDropdown.classList.contains('open')) return;
+    settingsDropdown.classList.remove('open');
+    settingsDropdown.setAttribute('aria-hidden', 'true');
+    if (openSettingsBtn) {
+      openSettingsBtn.classList.remove('active');
+      openSettingsBtn.setAttribute('aria-expanded', 'false');
+      openSettingsBtn.blur();
+    }
+  };
+
+  const openSettingsDropdown = () => {
+    if (!settingsDropdown) return;
+    populateSettingsData();
+    openSettingsSubview('settings-hub');
+    settingsDropdown.classList.add('open');
+    settingsDropdown.setAttribute('aria-hidden', 'false');
+    if (openSettingsBtn) {
+      openSettingsBtn.classList.add('active');
+      openSettingsBtn.setAttribute('aria-expanded', 'true');
+    }
+  };
+
   if (openSettingsBtn) {
-    openSettingsBtn.addEventListener('click', () => {
-      const settingsSec = document.getElementById('settings-view');
-      if (settingsSec && settingsSec.classList.contains('active')) {
-        switchTab(lastActiveTabBeforeSettings || 'overview-view');
-        openSettingsBtn.blur();
+    openSettingsBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (settingsDropdown && settingsDropdown.classList.contains('open')) {
+        closeSettingsDropdown();
       } else {
-        populateSettingsData();
-        openSettingsSubview('settings-hub');
-        switchTab('settings-view');
+        openSettingsDropdown();
       }
     });
   }
+
+  if (closeSettingsDropdownBtn) {
+    closeSettingsDropdownBtn.addEventListener('click', closeSettingsDropdown);
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!settingsDropdown || !settingsDropdown.classList.contains('open')) return;
+    if (settingsDropdown.contains(e.target)) return;
+    if (openSettingsBtn && openSettingsBtn.contains(e.target)) return;
+    const confirmBackdrop = document.getElementById('decision-confirm-backdrop');
+    if (confirmBackdrop && confirmBackdrop.contains(e.target)) return;
+    closeSettingsDropdown();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && settingsDropdown && settingsDropdown.classList.contains('open')) {
+      closeSettingsDropdown();
+    }
+  });
 
   // Controles de abertura e fechamento das gavetas deslizantes de formulário (abrem e fecham pela esquerda)
   document.querySelectorAll('[data-open-drawer]').forEach((btn) => {
@@ -3238,8 +3379,8 @@ function initApp() {
       return;
     }
     const categories = ensureExpenseCategories();
-    const emoji = (selectedCategoryEmoji || '📦').trim();
-    let newSelectedValue = `${emoji} ${rawName}`;
+    const emoji = resolveCategoryIconKey(selectedCategoryEmoji);
+    let newSelectedValue = rawName;
 
     if (editingCategoryId) {
       const target = categories.find((c) => c.id === editingCategoryId);

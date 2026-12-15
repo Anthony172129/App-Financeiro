@@ -16,134 +16,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261215a" />
+  <link rel="stylesheet" href="./styles.css?v=20261215b" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Sidebar Navigation -->
-    <aside class="sidebar">
-      <div>
-        <div class="brand">
+  <div class="app-shell has-topbar-tabs">
+    <!-- Topbar Principal (Logo + Título da Nav ativa + linha reta divisória + Top Tabs da Nav) -->
+    <header id="app-topbar" class="app-topbar">
+      <div class="app-topbar-main">
+        <div class="app-topbar-brand">
           <div class="brand-logo" title="Ciclo Financeiro">CF</div>
-
-          <div class="brand-right-controls">
-            <div class="sync-status-btn" title="Usuário conectado">
-              <span id="firebase-status-dot" class="status-dot"></span>
-              <div class="sync-status-content">
-                <span id="firebase-status-text">Não autenticado</span>
-              </div>
-            </div>
-            <button id="open-settings-btn" class="settings-gear-btn" type="button" title="Configurações" aria-label="Configurações">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
-              </svg>
-            </button>
-          </div>
+          <h1 id="topbar-nav-title" class="topbar-nav-title">Ciclo</h1>
         </div>
 
-        <!-- Botão de Instalação do App (PWA — exibido automaticamente quando instalável) -->
-        <button id="pwa-install-btn" type="button" class="pwa-install-btn" style="display: none" title="Instalar Ciclo Financeiro no dispositivo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>Instalar App</span>
-        </button>
-
-        <!-- Barra de Navegação (Sidebar no Desktop / Tab Bar fixa no Mobile) -->
-        <nav id="sidebar-nav-collapsible" class="sidebar-nav-tabbar" aria-label="Navegação principal">
-          <ul class="nav-menu">
-            <li>
-              <button id="nav-overview-btn" class="nav-btn active" data-target="overview-view" aria-current="page">
-                <span class="nav-custom-icon nav-icon-overview">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2a10 10 0 0 1 10 10h-8a2 2 0 0 1-2-2V2z" />
-                    <path d="M21.17 15.89A10 10 0 1 1 8.11 2.83" />
-                    <circle cx="12" cy="12" r="3" />
-                  </svg>
-                </span>
-                <span>Ciclo</span>
-              </button>
-            </li>
-            <li>
-              <button id="nav-cards-btn" class="nav-btn" data-target="cards-view">
-                <span class="nav-custom-icon nav-icon-cards">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="4" width="20" height="16" rx="3" />
-                    <line x1="2" y1="9" x2="22" y2="9" />
-                    <rect x="5.5" y="12.5" width="4" height="3" rx="0.8" />
-                    <line x1="13" y1="15" x2="18.5" y2="15" />
-                  </svg>
-                </span>
-                <span>Cartões</span>
-                <span id="nav-badge-cards" class="nav-badge">0</span>
-              </button>
-            </li>
-            <li>
-              <button id="nav-incomes-btn" class="nav-btn" data-target="incomes-view">
-                <span class="nav-custom-icon nav-icon-incomes">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="6" width="20" height="14" rx="2.5" />
-                    <circle cx="12" cy="13" r="3" />
-                    <path d="M12 2v4" />
-                    <path d="M9.5 3.5L12 1l2.5 2.5" />
-                  </svg>
-                </span>
-                <span>Entradas</span>
-                <span id="nav-badge-incomes" class="nav-badge">0</span>
-              </button>
-            </li>
-            <li>
-              <button id="nav-pix-btn" class="nav-btn" data-target="pix-view">
-                <span class="nav-custom-icon nav-icon-pix">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M13 2L4 13.5h7.5L10.5 22 20 10.5h-7.5L13 2z" />
-                    <path d="M17 17l4 4" />
-                    <path d="M21 17v4h-4" />
-                  </svg>
-                </span>
-                <span>Saídas</span>
-                <span id="nav-badge-pix" class="nav-badge">0</span>
-              </button>
-            </li>
-            <li>
-              <button id="nav-debts-btn" class="nav-btn" data-target="debts-view">
-                <span class="nav-custom-icon nav-icon-debts">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                    <path d="M9 15l2 2 4-4" />
-                    <line x1="9" y1="11" x2="13" y2="11" />
-                  </svg>
-                </span>
-                <span>Dívidas</span>
-                <span id="nav-badge-debts" class="nav-badge">0</span>
-              </button>
-            </li>
-            <li>
-              <button id="nav-vault-btn" class="nav-btn" data-target="vault-view">
-                <span class="nav-custom-icon nav-icon-vault">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="5" width="18" height="15" rx="3" />
-                    <circle cx="12" cy="12.5" r="3.5" />
-                    <line x1="9" y1="2.5" x2="15" y2="2.5" />
-                    <line x1="12" y1="10.5" x2="12" y2="14.5" />
-                  </svg>
-                </span>
-                <span>Cofrinhos</span>
-                <span id="nav-badge-vault" class="nav-badge">R$ 0</span>
-              </button>
-            </li>
-          </ul>
-        </nav>
-      </div>
-    </aside>
-
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- Top Bar -->
-      <header class="topbar topbar-compact">
         <div class="topbar-controls">
           <div class="month-picker">
             <button id="prev-month-btn" title="Mês anterior" aria-label="Mês anterior">&#9664;</button>
@@ -151,10 +35,10 @@
             <button id="next-month-btn" title="Próximo mês" aria-label="Próximo mês">&#9654;</button>
           </div>
         </div>
-      </header>
+      </div>
 
-      <!-- 1. TELA INICIAL: CICLO (TOP TABS) -->
-      <section id="overview-view" class="view-section active">
+      <!-- Top Tabs da Nav ativa (abaixo do título, divididas por uma linha reta sem curvas) -->
+      <div id="topbar-tabs-row" class="app-topbar-tabs">
         <div class="cycle-top-tabs" role="tablist" aria-label="Seções do Ciclo">
           <button type="button" class="cycle-top-tab active" role="tab" aria-selected="true" aria-controls="cycle-box-kpis" data-cycle-tab="cycle-box-kpis">
             <span class="cycle-top-tab-icon income" aria-hidden="true">
@@ -185,22 +69,144 @@
             </span>
             <span>Raio-X</span>
           </button>
-
-          <button type="button" class="cycle-top-tab" role="tab" aria-selected="false" aria-controls="cycle-box-movements" data-cycle-tab="cycle-box-movements">
-            <span class="cycle-top-tab-icon debt" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="8" y1="6" x2="21" y2="6" />
-                <line x1="8" y1="12" x2="21" y2="12" />
-                <line x1="8" y1="18" x2="21" y2="18" />
-                <line x1="3" y1="6" x2="3.01" y2="6" />
-                <line x1="3" y1="12" x2="3.01" y2="12" />
-                <line x1="3" y1="18" x2="3.01" y2="18" />
-              </svg>
-            </span>
-            <span>Movimentações</span>
-          </button>
         </div>
+      </div>
+    </header>
 
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-top-group">
+        <!-- Botão Menu (Expandir / Recolher Sidebar) -->
+        <button id="sidebar-toggle-btn" type="button" class="sidebar-menu-btn" title="Expandir ou recolher menu" aria-expanded="true">
+          <span class="nav-custom-icon nav-icon-menu" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </span>
+          <span class="sidebar-label-text">Menu</span>
+        </button>
+
+        <!-- Botão de Instalação do App (PWA — exibido automaticamente quando instalável) -->
+        <button id="pwa-install-btn" type="button" class="pwa-install-btn" style="display: none" title="Instalar Ciclo Financeiro no dispositivo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="sidebar-label-text">Instalar App</span>
+        </button>
+
+        <!-- Barra de Navegação (Sidebar no Desktop / Tab Bar fixa no Mobile) -->
+        <nav id="sidebar-nav-collapsible" class="sidebar-nav-tabbar" aria-label="Navegação principal">
+          <ul class="nav-menu">
+            <li>
+              <button id="nav-overview-btn" class="nav-btn active" data-target="overview-view" aria-current="page" title="Ciclo">
+                <span class="nav-custom-icon nav-icon-overview">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a10 10 0 0 1 10 10h-8a2 2 0 0 1-2-2V2z" />
+                    <path d="M21.17 15.89A10 10 0 1 1 8.11 2.83" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </span>
+                <span class="sidebar-label-text">Ciclo</span>
+              </button>
+            </li>
+            <li>
+              <button id="nav-cards-btn" class="nav-btn" data-target="cards-view" title="Cartões">
+                <span class="nav-custom-icon nav-icon-cards">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="3" />
+                    <line x1="2" y1="9" x2="22" y2="9" />
+                    <rect x="5.5" y="12.5" width="4" height="3" rx="0.8" />
+                    <line x1="13" y1="15" x2="18.5" y2="15" />
+                  </svg>
+                </span>
+                <span class="sidebar-label-text">Cartões</span>
+                <span id="nav-badge-cards" class="nav-badge">0</span>
+              </button>
+            </li>
+            <li>
+              <button id="nav-incomes-btn" class="nav-btn" data-target="incomes-view" title="Entradas">
+                <span class="nav-custom-icon nav-icon-incomes">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="6" width="20" height="14" rx="2.5" />
+                    <circle cx="12" cy="13" r="3" />
+                    <path d="M12 2v4" />
+                    <path d="M9.5 3.5L12 1l2.5 2.5" />
+                  </svg>
+                </span>
+                <span class="sidebar-label-text">Entradas</span>
+                <span id="nav-badge-incomes" class="nav-badge">0</span>
+              </button>
+            </li>
+            <li>
+              <button id="nav-pix-btn" class="nav-btn" data-target="pix-view" title="Saídas">
+                <span class="nav-custom-icon nav-icon-pix">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 2L4 13.5h7.5L10.5 22 20 10.5h-7.5L13 2z" />
+                    <path d="M17 17l4 4" />
+                    <path d="M21 17v4h-4" />
+                  </svg>
+                </span>
+                <span class="sidebar-label-text">Saídas</span>
+                <span id="nav-badge-pix" class="nav-badge">0</span>
+              </button>
+            </li>
+            <li>
+              <button id="nav-debts-btn" class="nav-btn" data-target="debts-view" title="Dívidas">
+                <span class="nav-custom-icon nav-icon-debts">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <path d="M9 15l2 2 4-4" />
+                    <line x1="9" y1="11" x2="13" y2="11" />
+                  </svg>
+                </span>
+                <span class="sidebar-label-text">Dívidas</span>
+                <span id="nav-badge-debts" class="nav-badge">0</span>
+              </button>
+            </li>
+            <li>
+              <button id="nav-vault-btn" class="nav-btn" data-target="vault-view" title="Cofrinhos">
+                <span class="nav-custom-icon nav-icon-vault">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="15" rx="3" />
+                    <circle cx="12" cy="12.5" r="3.5" />
+                    <line x1="9" y1="2.5" x2="15" y2="2.5" />
+                    <line x1="12" y1="10.5" x2="12" y2="14.5" />
+                  </svg>
+                </span>
+                <span class="sidebar-label-text">Cofrinhos</span>
+                <span id="nav-badge-vault" class="nav-badge">R$ 0</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Rodapé da Sidebar: Nome do Usuário + Botão de Configurações (abre Dropdown) -->
+      <div class="sidebar-bottom-footer">
+        <div class="sync-status-btn" title="Usuário conectado">
+          <span id="firebase-status-dot" class="status-dot"></span>
+          <div class="sync-status-content sidebar-label-text">
+            <span id="firebase-status-text">Não autenticado</span>
+          </div>
+        </div>
+        <button id="open-settings-btn" class="settings-gear-btn" type="button" title="Configurações" aria-label="Configurações" aria-expanded="false" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- 1. TELA INICIAL: CICLO (TOP TABS NA TOPBAR) -->
+      <section id="overview-view" class="view-section active">
         <div class="cycle-tab-panels">
           <!-- ABA 1: Resumo & Indicadores do Ciclo Mensal + Gráfico -->
           <div id="cycle-box-kpis" class="panel overview-topic-box active" role="tabpanel" data-cycle-box="cycle-box-kpis">
@@ -425,48 +431,6 @@
               <div id="overview-side-stats" class="cycle-stats-list"></div>
             </div>
           </div>
-
-          <!-- ABA 5: Todas as Movimentações do Mês -->
-          <div id="cycle-box-movements" class="panel overview-topic-box" role="tabpanel" data-cycle-box="cycle-box-movements">
-            <div class="topic-box-header">
-              <div class="topic-box-heading">
-                <div class="topic-box-icon debt">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="8" y1="6" x2="21" y2="6" />
-                    <line x1="8" y1="12" x2="21" y2="12" />
-                    <line x1="8" y1="18" x2="21" y2="18" />
-                    <line x1="3" y1="6" x2="3.01" y2="6" />
-                    <line x1="3" y1="12" x2="3.01" y2="12" />
-                    <line x1="3" y1="18" x2="3.01" y2="18" />
-                  </svg>
-                </div>
-                <div class="panel-title">
-                  <h3>Todas as Movimentações do Mês</h3>
-                  <p>Histórico consolidado de entradas, saídas, compras nos cartões e cofrinhos.</p>
-                </div>
-              </div>
-              <div class="topic-box-right">
-                <span id="box-badge-movements" class="nav-badge">0 lançamentos</span>
-              </div>
-            </div>
-
-            <div class="topic-box-body">
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Descrição</th>
-                      <th>Origem / Tipo</th>
-                      <th>Categoria</th>
-                      <th>Data</th>
-                      <th>Valor</th>
-                    </tr>
-                  </thead>
-                  <tbody id="recent-movements-tbody"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -618,7 +582,13 @@
           <div class="kpi-card">
             <div class="kpi-top">
               <span>Total Guardado nas Caixinhas</span>
-              <div class="kpi-icon income">&#128176;</div>
+              <div class="kpi-icon income">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="18" height="15" rx="3" />
+                  <circle cx="12" cy="12.5" r="3.5" />
+                  <line x1="9" y1="2.5" x2="15" y2="2.5" />
+                </svg>
+              </div>
             </div>
             <div id="vault-total-saved" class="kpi-value" style="color: var(--emerald)">R$ 0,00</div>
             <div class="kpi-sub"><span>Patrimônio acumulado</span></div>
@@ -626,7 +596,12 @@
           <div class="kpi-card">
             <div class="kpi-top">
               <span>Guardado neste Mês (Descontado do Bruto)</span>
-              <div class="kpi-icon pix">&#8593;</div>
+              <div class="kpi-icon pix">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5" />
+                  <polyline points="5 12 12 5 19 12" />
+                </svg>
+              </div>
             </div>
             <div id="vault-total-in" class="kpi-value">R$ 0,00</div>
             <div class="kpi-sub"><span>Confirmado pelo usuário</span></div>
@@ -634,7 +609,12 @@
           <div class="kpi-card">
             <div class="kpi-top">
               <span>Resgates / Saques</span>
-              <div class="kpi-icon cards">&#8595;</div>
+              <div class="kpi-icon cards">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <polyline points="19 12 12 19 5 12" />
+                </svg>
+              </div>
             </div>
             <div id="vault-total-out" class="kpi-value">R$ 0,00</div>
             <div class="kpi-sub"><span>Total resgatado</span></div>
@@ -642,7 +622,13 @@
           <div class="kpi-card">
             <div class="kpi-top">
               <span>Caixinhas Ativas</span>
-              <div class="kpi-icon net">&#127919;</div>
+              <div class="kpi-icon net">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="12" cy="12" r="1.5" />
+                </svg>
+              </div>
             </div>
             <div id="vault-active-goals" class="kpi-value">0</div>
             <div class="kpi-sub"><span id="vault-pending-alerts-sub">0 com atraso no mês</span></div>
@@ -842,14 +828,20 @@
                   <div class="category-label-row">
                     <label for="pix-category">Categoria</label>
                     <button id="toggle-manage-categories-btn" type="button" class="manage-categories-trigger-btn">
-                      &#9881; Gerenciar Categorias
+                      <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+                        <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+                        <line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" /><line x1="17" y1="16" x2="23" y2="16" />
+                      </svg>
+                      <span>Gerenciar Categorias</span>
                     </button>
                   </div>
                   <select id="pix-category" class="form-control"></select>
                 </div>
               </div>
 
-              <!-- Painel de Gerenciamento de Categorias de Gastos (Adicionar, Editar, Remover + Botão separado de Emoji) -->
+              <!-- Painel de Gerenciamento de Categorias de Gastos (Adicionar, Editar, Remover + Seletor de Ícone) -->
               <div id="category-manager-panel" class="category-manager-panel" style="display: none">
                 <div class="category-manager-header">
                   <strong id="category-manager-title">Gerenciar Categorias de Gastos</strong>
@@ -858,11 +850,13 @@
 
                 <div class="category-manager-form">
                   <div class="category-inputs-row">
-                    <!-- Botão separado apenas para escolher o emoji -->
+                    <!-- Botão separado apenas para escolher o ícone -->
                     <div class="emoji-picker-wrapper">
-                      <button id="cat-emoji-picker-btn" type="button" class="btn btn-secondary emoji-picker-trigger" title="Escolher Emoji">
-                        <span id="cat-selected-emoji" class="cat-selected-emoji">&#128230;</span>
-                        <span>Emoji</span>
+                      <button id="cat-emoji-picker-btn" type="button" class="btn btn-secondary emoji-picker-trigger" title="Escolher Ícone">
+                        <span id="cat-selected-emoji" class="cat-selected-emoji">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        </span>
+                        <span>Ícone</span>
                       </button>
                     </div>
 
@@ -930,7 +924,13 @@
                 <input id="income-date" class="form-control" type="date" />
               </div>
               <div id="income-recurring-group" class="recurring-box">
-                <span class="recurring-title">&#128260; Salário recorrente — registra sozinho todo mês</span>
+                <span class="recurring-title">
+                  <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="23 4 23 10 17 10" /><polyline points="1 20 1 14 7 14" />
+                    <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+                  </svg>
+                  <span>Salário recorrente — registra sozinho todo mês</span>
+                </span>
                 <div class="form-row-2">
                   <div class="form-group">
                     <label for="income-rule-type">Regra de Pagamento</label>
@@ -1086,11 +1086,25 @@
         </div>
       </div>
 
-      <!-- 6. ÁREA DE CONFIGURAÇÕES (HUB + SUB-TELAS) -->
-      <section id="settings-view" class="view-section">
+      <!-- 6. DROPDOWN DE CONFIGURAÇÕES (HUB + SUB-TELAS EM DROPDOWN FLUTUANTE) -->
+      <section id="settings-view" class="settings-dropdown-panel" role="dialog" aria-label="Configurações" aria-hidden="true">
+        <div class="settings-dropdown-topbar">
+          <div class="settings-dropdown-brand">
+            <span class="nav-custom-icon nav-icon-overview" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </span>
+            <strong>Configurações</strong>
+          </div>
+          <button id="close-settings-dropdown-btn" type="button" class="drawer-close-btn" aria-label="Fechar configurações">&#10005;</button>
+        </div>
+
+        <div class="settings-dropdown-scroll">
         <!-- Hub Principal de Configurações -->
         <div id="settings-hub" class="settings-subview active">
-          <div class="panel" style="margin-bottom: 24px">
+          <div class="panel" style="margin-bottom: 0">
             <div class="panel-header">
               <div class="panel-title">
                 <h3>Central de Configurações</h3>
@@ -1101,7 +1115,9 @@
             <div class="settings-hub-grid">
               <!-- Card 1: Usuário (engloba Dados do Usuário & Conta + Sair) -->
               <div class="settings-option-card">
-                <div class="settings-option-icon">&#128100;</div>
+                <div class="settings-option-icon nav-icon-overview">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
                 <div class="settings-option-body">
                   <h4>Usuário</h4>
                   <p>Acesse os dados do usuário e conta ou encerre a sessão no dispositivo.</p>
@@ -1113,7 +1129,9 @@
 
               <!-- Card 2: Design e Aparência da Página (engloba Fontes + Cores + futuras opções de design) -->
               <div class="settings-option-card">
-                <div class="settings-option-icon">&#127912;</div>
+                <div class="settings-option-icon nav-icon-pix">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                </div>
                 <div class="settings-option-body">
                   <h4>Design &amp; Aparência da Página</h4>
                   <p>Personalize todo o visual do aplicativo: tamanho das fontes de texto, paleta de cores (botões, caixas, textos e fundos).</p>
@@ -1128,10 +1146,13 @@
 
         <!-- Sub-view 1: Categoria Usuário (Dados do Usuário & Conta + Sair) -->
         <div id="settings-user-hub-subview" class="settings-subview">
-          <div class="panel" style="margin-bottom: 24px">
+          <div class="panel" style="margin-bottom: 0">
             <div class="panel-header">
               <div class="panel-title">
-                <h3>&#128100; Usuário</h3>
+                <h3 class="heading-with-icon">
+                  <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>Usuário</span>
+                </h3>
                 <p>Gerencie os dados da sua conta ou encerre sua sessão atual.</p>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" data-back-settings-hub>
@@ -1141,7 +1162,9 @@
 
             <div class="settings-hub-grid">
               <div class="settings-option-card">
-                <div class="settings-option-icon">&#128100;</div>
+                <div class="settings-option-icon nav-icon-overview">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                </div>
                 <div class="settings-option-body">
                   <h4>Dados do Usuário &amp; Conta</h4>
                   <p>Edite seu nome de exibição, idade, telefone (WhatsApp) ou redefina os lançamentos da sua conta.</p>
@@ -1152,7 +1175,9 @@
               </div>
 
               <div class="settings-option-card">
-                <div class="settings-option-icon">&#128682;</div>
+                <div class="settings-option-icon nav-icon-debts">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                </div>
                 <div class="settings-option-body">
                   <h4>Sair da Conta</h4>
                   <p>Encerre sua sessão atual neste dispositivo e volte para a tela de login.</p>
@@ -1167,10 +1192,13 @@
 
         <!-- Sub-view 1.1: Dados do Usuário & Conta -->
         <div id="settings-profile-subview" class="settings-subview">
-          <div class="panel" style="max-width: 680px">
+          <div class="panel" style="margin-bottom: 0">
             <div class="panel-header">
               <div class="panel-title">
-                <h3>&#128100; Dados do Usuário &amp; Conta</h3>
+                <h3 class="heading-with-icon">
+                  <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  <span>Dados do Usuário &amp; Conta</span>
+                </h3>
                 <p>Atualize seu nome, idade e WhatsApp ou gerencie os dados financeiros salvos.</p>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" data-open-settings-sub="settings-user-hub-subview">
@@ -1248,7 +1276,10 @@
           <div class="panel" style="margin-bottom: 24px">
             <div class="panel-header">
               <div class="panel-title">
-                <h3>&#127912; Design &amp; Aparência da Página</h3>
+                <h3 class="heading-with-icon">
+                  <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                  <span>Design &amp; Aparência da Página</span>
+                </h3>
                 <p>Escolha qual aspecto visual do aplicativo você deseja ajustar.</p>
               </div>
               <button type="button" class="btn btn-secondary btn-sm" data-back-settings-hub>
@@ -1259,7 +1290,9 @@
             <div class="settings-hub-grid">
               <!-- Opção Design 1: Tamanho das Fontes -->
               <div class="settings-option-card">
-                <div class="settings-option-icon">&#128292;</div>
+                <div class="settings-option-icon nav-icon-cards">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                </div>
                 <div class="settings-option-body">
                   <h4>Tamanho das Fontes de Texto</h4>
                   <p>Regule com botões de arraste o tamanho de títulos, textos/labels, botões, campos de digitação e valores em R$ com prévia "Aaaaa".</p>
@@ -1271,7 +1304,9 @@
 
               <!-- Opção Design 2: Paleta de Cores do Aplicativo -->
               <div class="settings-option-card">
-                <div class="settings-option-icon">&#127912;</div>
+                <div class="settings-option-icon nav-icon-pix">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                </div>
                 <div class="settings-option-body">
                   <h4>Paleta de Cores do Aplicativo</h4>
                   <p>Mude as cores do site inteiro: botões, caixas/containers, campos de texto, fundo da página e cores de letras.</p>
@@ -1289,7 +1324,10 @@
           <div class="panel">
             <div class="panel-header">
               <div class="panel-title">
-                <h3>&#128292; Tamanho das Fontes de Texto</h3>
+                <h3 class="heading-with-icon">
+                  <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                  <span>Tamanho das Fontes de Texto</span>
+                </h3>
                 <p>Arraste as barras abaixo entre o mínimo e o máximo para regular cada classe de fonte do aplicativo. Veja no texto "Aaaaa" como ficará.</p>
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap">
@@ -1411,7 +1449,10 @@
           <div class="panel">
             <div class="panel-header">
               <div class="panel-title">
-                <h3>&#127912; Paleta de Cores do Aplicativo</h3>
+                <h3 class="heading-with-icon">
+                  <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                  <span>Paleta de Cores do Aplicativo</span>
+                </h3>
                 <p>Escolha um tema pronto ou personalize individualmente as cores de botões, caixas, fundos e textos do site.</p>
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap">
@@ -1582,6 +1623,7 @@
             </div>
           </div>
         </div>
+        </div>
       </section>
     </main>
   </div>
@@ -1751,6 +1793,6 @@
   <!-- Pré-visualização flutuante (Hover) das caixas de Resumo -->
   <div id="kpi-hover-tooltip" class="kpi-hover-tooltip" aria-hidden="true"></div>
 
-  <script type="module" src="./app.js?v=20261215a"></script>
+  <script type="module" src="./app.js?v=20261215b"></script>
 </body>
 </html>
