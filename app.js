@@ -27,37 +27,7 @@ const DEFAULT_COLOR_SETTINGS = {
 };
 
 const COLOR_PRESETS = {
-  default: { ...DEFAULT_COLOR_SETTINGS },
-  ocean: {
-    accent: '#38bdf8',
-    btnText: '#082f49',
-    bgPrimary: '#0b1322',
-    bgSecondary: '#111c30',
-    bgCard: '#17253f',
-    bgInput: '#0d1729',
-    textPrimary: '#f0f9ff',
-    textSecondary: '#94a3b8'
-  },
-  purple: {
-    accent: '#a855f7',
-    btnText: '#ffffff',
-    bgPrimary: '#120d1d',
-    bgSecondary: '#1a132b',
-    bgCard: '#231a38',
-    bgInput: '#150f24',
-    textPrimary: '#faf5ff',
-    textSecondary: '#c4b5fd'
-  },
-  ruby: {
-    accent: '#f43f5e',
-    btnText: '#ffffff',
-    bgPrimary: '#180e12',
-    bgSecondary: '#22141a',
-    bgCard: '#2d1b22',
-    bgInput: '#1c1015',
-    textPrimary: '#fff1f2',
-    textSecondary: '#fda4af'
-  },
+  dark: { ...DEFAULT_COLOR_SETTINGS },
   light: {
     accent: '#059669',
     btnText: '#ffffff',
@@ -72,6 +42,7 @@ const COLOR_PRESETS = {
 
 const FONT_STORAGE_KEY = 'app_financeiro_font_settings';
 const COLOR_STORAGE_KEY = 'app_financeiro_color_settings';
+const THEME_STORAGE_KEY = 'app_financeiro_theme_mode';
 const STAY_CONNECTED_PREFIX = 'app_financeiro_stay_connected_';
 const SESSION_VERIFIED_PREFIX = 'app_financeiro_2fa_session_';
 
@@ -104,15 +75,20 @@ function loadCachedFontSettings() {
   return { ...DEFAULT_FONT_SETTINGS };
 }
 
-function loadCachedColorSettings() {
+function resolveThemeMode(colorCfg) {
+  if (colorCfg && (colorCfg.themeMode === 'light' || colorCfg.themeMode === 'dark' || colorCfg.themeMode === 'system')) {
+    return colorCfg.themeMode;
+  }
   try {
-    const raw = localStorage.getItem(COLOR_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return { ...DEFAULT_COLOR_SETTINGS, ...parsed };
-    }
+    const saved = localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved === 'light' || saved === 'dark' || saved === 'system') return saved;
   } catch (_) {}
-  return { ...DEFAULT_COLOR_SETTINGS };
+  return 'dark';
+}
+
+function loadCachedColorSettings() {
+  const mode = resolveThemeMode(null);
+  return { themeMode: mode };
 }
 
 function applyFontSettings(fontCfg) {
@@ -140,7 +116,11 @@ function applyFontSettings(fontCfg) {
 }
 
 function applyColorSettings(colorCfg) {
-  const cfg = { ...DEFAULT_COLOR_SETTINGS, ...(colorCfg || {}) };
+  const mode = resolveThemeMode(colorCfg);
+  const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  const effectiveTheme = mode === 'system' ? (prefersLight ? 'light' : 'dark') : mode;
+  const cfg = COLOR_PRESETS[effectiveTheme] || COLOR_PRESETS.dark;
+
   const root = document.documentElement;
   root.style.setProperty('--emerald', cfg.accent);
   root.style.setProperty('--emerald-soft', hexToRgba(cfg.accent, 0.16));
@@ -156,20 +136,24 @@ function applyColorSettings(colorCfg) {
   root.style.setProperty('--text-secondary', cfg.textSecondary);
   root.style.setProperty('--text-muted', cfg.textSecondary);
 
-  const lightMode = isLightHex(cfg.bgCard);
+  const lightMode = effectiveTheme === 'light';
   root.style.setProperty('--gear-icon-color', lightMode ? '#000000' : '#ffffff');
   root.style.setProperty('--border-subtle', lightMode ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.08)');
 
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', cfg.bgPrimary);
+  }
+
   try {
-    localStorage.setItem(COLOR_STORAGE_KEY, JSON.stringify(cfg));
+    localStorage.setItem(THEME_STORAGE_KEY, mode);
+    localStorage.setItem(COLOR_STORAGE_KEY, JSON.stringify({ themeMode: mode }));
   } catch (_) {}
 
-  const colorKeys = ['accent', 'btnText', 'bgPrimary', 'bgSecondary', 'bgCard', 'bgInput', 'textPrimary', 'textSecondary'];
-  colorKeys.forEach((key) => {
-    const picker = document.getElementById(`color-picker-${key}`);
-    const badge = document.getElementById(`color-val-${key}`);
-    if (picker) picker.value = cfg[key];
-    if (badge) badge.textContent = cfg[key];
+  document.querySelectorAll('[data-theme-mode]').forEach((btn) => {
+    const isActive = btn.getAttribute('data-theme-mode') === mode;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
   });
 }
 
@@ -3112,13 +3096,6 @@ function initApp() {
         ? document.getElementById('settings-phone').value.trim()
         : '';
 
-      authService.saveMessagingConfig({
-        emailjsServiceId: (document.getElementById('cfg-emailjs-service')?.value || '').trim(),
-        emailjsTemplateId: (document.getElementById('cfg-emailjs-template')?.value || '').trim(),
-        emailjsPublicKey: (document.getElementById('cfg-emailjs-key')?.value || '').trim(),
-        whatsappWebhookUrl: (document.getElementById('cfg-whatsapp-url')?.value || '').trim()
-      });
-
       if (!name) return;
       settingsFeedback.textContent = 'Salvando alterações...';
       settingsFeedback.style.color = 'var(--amber)';
@@ -3126,7 +3103,7 @@ function initApp() {
         const updated = await authService.updateUserProfile({ name, age, phone });
         activeProfile = updated;
         updateFirebaseStatusBadge();
-        settingsFeedback.textContent = 'Dados e configurações salvos com sucesso!';
+        settingsFeedback.textContent = 'Dados salvos com sucesso!';
         settingsFeedback.style.color = 'var(--emerald)';
       } catch (err) {
         settingsFeedback.textContent = `Erro ao salvar: ${err.message}`;
@@ -3135,30 +3112,7 @@ function initApp() {
     });
   }
 
-  const resetAllBtn = document.getElementById('reset-all-data-btn');
-  if (resetAllBtn) {
-    resetAllBtn.addEventListener('click', async () => {
-      const { confirmed } = await openDecisionModal({
-        title: 'Zerar Todos os Dados da Conta',
-        message: 'Tem certeza de que deseja apagar todos os lançamentos financeiros (entradas, saídas, cartões, dívidas e cofrinhos) desta conta? Esta ação não pode ser desfeita.',
-        confirmText: 'Sim, Zerar Tudo',
-        variant: 'danger'
-      });
-      if (!confirmed) return;
-      const currentFonts = { ...DEFAULT_FONT_SETTINGS, ...(state.fontSettings || {}) };
-      const currentColors = { ...DEFAULT_COLOR_SETTINGS, ...(state.colorSettings || {}) };
-      state = getInitialSeedData();
-      state.fontSettings = currentFonts;
-      state.colorSettings = currentColors;
-      persistAndRender();
-      if (settingsFeedback) {
-        settingsFeedback.textContent = 'Todos os lançamentos financeiros foram zerados.';
-        settingsFeedback.style.color = 'var(--emerald)';
-      }
-    });
-  }
-
-  // Controles de Arraste (Sliders) para Tamanho das Fontes de Texto
+  // Controles de Arraste (Sliders) para Tamanho das Fontes
   const fontSliderKeys = ['titles', 'body', 'buttons', 'inputs', 'numbers'];
   fontSliderKeys.forEach((key) => {
     const slider = document.getElementById(`font-slider-${key}`);
@@ -3192,48 +3146,29 @@ function initApp() {
     });
   }
 
-  // Controles de Paleta de Cores do Aplicativo (Temas Prontos e Seletores Individuais)
-  document.querySelectorAll('[data-color-preset]').forEach((btn) => {
+  // Controles de Tema do Aplicativo (Claro, Escuro ou Padrão do dispositivo)
+  document.querySelectorAll('[data-theme-mode]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const presetKey = btn.getAttribute('data-color-preset');
-      const preset = COLOR_PRESETS[presetKey] || DEFAULT_COLOR_SETTINGS;
-      state.colorSettings = { ...preset };
+      const mode = btn.getAttribute('data-theme-mode');
+      if (mode !== 'light' && mode !== 'dark' && mode !== 'system') return;
+      state.colorSettings = { themeMode: mode };
       applyColorSettings(state.colorSettings);
       persistAndRender();
     });
   });
 
-  const colorPickerKeys = ['accent', 'btnText', 'bgPrimary', 'bgSecondary', 'bgCard', 'bgInput', 'textPrimary', 'textSecondary'];
-  colorPickerKeys.forEach((key) => {
-    const picker = document.getElementById(`color-picker-${key}`);
-    if (!picker) return;
-    picker.addEventListener('input', () => {
-      state.colorSettings = {
-        ...DEFAULT_COLOR_SETTINGS,
-        ...(state.colorSettings || {}),
-        [key]: picker.value
-      };
-      applyColorSettings(state.colorSettings);
-    });
-    picker.addEventListener('change', () => {
-      persistAndRender();
-    });
-  });
-
-  const resetColorsBtn = document.getElementById('reset-colors-btn');
-  if (resetColorsBtn) {
-    resetColorsBtn.addEventListener('click', async () => {
-      const { confirmed } = await openDecisionModal({
-        title: 'Restaurar Paleta de Cores',
-        message: 'Deseja restaurar todas as cores do aplicativo para o tema Esmeralda Dark padrão?',
-        confirmText: 'Restaurar Cores',
-        variant: 'warning'
-      });
-      if (!confirmed) return;
-      state.colorSettings = { ...DEFAULT_COLOR_SETTINGS };
-      applyColorSettings(state.colorSettings);
-      persistAndRender();
-    });
+  if (window.matchMedia) {
+    const osThemeMedia = window.matchMedia('(prefers-color-scheme: light)');
+    const handleOsThemeChange = () => {
+      if (resolveThemeMode(state.colorSettings) === 'system') {
+        applyColorSettings(state.colorSettings);
+      }
+    };
+    if (typeof osThemeMedia.addEventListener === 'function') {
+      osThemeMedia.addEventListener('change', handleOsThemeChange);
+    } else if (typeof osThemeMedia.addListener === 'function') {
+      osThemeMedia.addListener(handleOsThemeChange);
+    }
   }
 
   // Sidebar navigation

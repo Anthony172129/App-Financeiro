@@ -4272,13 +4272,54 @@ body,
 }
 
 .settings-sub-header {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 14px 10px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 88px 10px;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
+}
+
+.settings-sub-header > .btn {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.settings-sub-header > strong {
+  text-align: center;
+  justify-content: center;
+}
+
+.theme-mode-row.active {
+  color: var(--emerald);
+  background-color: var(--emerald-soft);
+}
+
+.theme-mode-check {
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--emerald);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.theme-mode-check svg {
+  width: 16px;
+  height: 16px;
+}
+
+.theme-mode-row.active .theme-mode-check {
+  opacity: 1;
+  transform: scale(1);
 }
 
 /* ===== CONTAINER DE FUNDO UNIFICADO PARA DEMAIS NAVS (ESTILO SMS) ===== */
