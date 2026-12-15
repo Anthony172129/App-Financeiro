@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261215d" />
+  <link rel="stylesheet" href="./styles.css?v=20261215e" />
 </head>
 <body>
   <div class="app-shell has-topbar-tabs">
@@ -219,7 +219,6 @@
                 </div>
                 <div class="panel-title">
                   <h3>Resumo de Indicadores do Mês</h3>
-                  <p>Balanço entre entradas, gastos totais, faturas de cartões e saldo livre.</p>
                 </div>
               </div>
               <div class="topic-box-right">
@@ -337,7 +336,6 @@
                     </div>
                     <div class="panel-title">
                       <h3>Gráfico do Ciclo do Dinheiro</h3>
-                      <p>Distribuição visual das entradas (100%), gastos, cofrinhos e sobra real.</p>
                     </div>
                   </div>
                   <div class="topic-box-right">
@@ -385,7 +383,6 @@
                 </div>
                 <div class="panel-title">
                   <h3>Saídas</h3>
-                  <p>Carrossel de faturas, dívidas, cofrinhos e saídas por ordem de data.</p>
                 </div>
               </div>
               <div class="topic-box-right">
@@ -419,7 +416,6 @@
                 </div>
                 <div class="panel-title">
                   <h3>Raio-X do Ciclo Mensal</h3>
-                  <p>Resumo detalhado de entradas, saídas, cartões, dívidas e cofrinhos neste mês.</p>
                 </div>
               </div>
               <div class="topic-box-right">
@@ -445,6 +441,11 @@
           </button>
         </div>
 
+        <div class="panel-header" style="margin-bottom: 14px">
+          <div class="panel-title">
+            <h3>Meus Cartões</h3>
+          </div>
+        </div>
         <div id="cards-list-container" class="cards-grid"></div>
 
         <!-- Lista de lançamentos nos cartões -->
@@ -452,7 +453,6 @@
           <div class="panel-header">
             <div class="panel-title">
               <h3>Itens Lançados nos Cartões neste Mês</h3>
-              <p>Todos os gastos no crédito (fatura) e no débito registrados neste período.</p>
             </div>
           </div>
           <div class="table-wrap">
@@ -486,7 +486,6 @@
           <div class="panel-header">
             <div class="panel-title">
               <h3>Entradas Registradas no Mês (Compõem o Teto do Gráfico)</h3>
-              <p>Todo o dinheiro que entrou na sua conta neste mês.</p>
             </div>
             <span id="income-total-badge" class="tag income" style="font-family: var(--font-mono); font-size: 0.9rem">R$ 0,00</span>
           </div>
@@ -519,7 +518,6 @@
           <div class="panel-header">
             <div class="panel-title">
               <h3>Histórico de Gastos Registrados (Pix / Dinheiro / Saídas)</h3>
-              <p>Todos os pagamentos e saídas diretas efetuados neste mês.</p>
             </div>
             <span id="pix-total-badge" class="tag pix" style="font-family: var(--font-mono); font-size: 0.9rem">R$ 0,00</span>
           </div>
@@ -553,7 +551,6 @@
           <div class="panel-header">
             <div class="panel-title">
               <h3>Minhas Dívidas &amp; Pendências</h3>
-              <p>Confirme manualmente o pagamento do mês ou abata parcelas do saldo total.</p>
             </div>
           </div>
           <div class="table-wrap">
@@ -577,6 +574,11 @@
 
       <!-- 5. ÁREA DE COFRINHO & RESERVAS FINANCEIRAS -->
       <section id="vault-view" class="view-section nav-surface-container">
+        <div class="panel-header" style="margin-bottom: 14px">
+          <div class="panel-title">
+            <h3>Resumo dos Cofrinhos</h3>
+          </div>
+        </div>
         <!-- KPI Strip do Cofrinho -->
         <div class="kpi-grid" style="margin-bottom: 20px">
           <div class="kpi-card">
@@ -649,7 +651,6 @@
           <div class="panel-header">
             <div class="panel-title">
               <h3>Minhas Caixinhas (Controle Mês a Mês)</h3>
-              <p>Acompanhe o valor mínimo mensal, a data de alerta e confirme manualmente quanto guardou neste mês.</p>
             </div>
           </div>
           <div class="table-wrap">
@@ -675,7 +676,6 @@
           <div class="panel-header">
             <div class="panel-title">
               <h3>Histórico de Movimentações das Caixinhas</h3>
-              <p>Todos os depósitos confirmados (descontados do bruto no mês) e resgates.</p>
             </div>
           </div>
           <div class="table-wrap">
@@ -704,7 +704,6 @@
             <div class="drawer-header">
               <div class="panel-title">
                 <h3>Novo Cartão</h3>
-                <p>Registre limite total, dia de fechamento e dia de vencimento da fatura.</p>
               </div>
               <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar">&#10005;</button>
             </div>
@@ -746,7 +745,6 @@
             <div class="drawer-header">
               <div class="panel-title">
                 <h3>Lançar Gasto no Cartão</h3>
-                <p>Registre compras na fatura de crédito ou passadas na função débito do cartão.</p>
               </div>
               <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar">&#10005;</button>
             </div>
@@ -806,7 +804,6 @@
             <div class="drawer-header">
               <div class="panel-title">
                 <h3>Registrar Gasto (Pix / Dinheiro)</h3>
-                <p>Registre seus gastos fora dos cartões (Pix, dinheiro em espécie/cédulas, transferências).</p>
               </div>
               <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar">&#10005;</button>
             </div>
@@ -894,7 +891,6 @@
             <div class="drawer-header">
               <div class="panel-title">
                 <h3>Registrar Entrada</h3>
-                <p>As entradas somam o valor máximo (100%) do gráfico de pizza na tela inicial.</p>
               </div>
               <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar">&#10005;</button>
             </div>
@@ -958,7 +954,6 @@
             <div class="drawer-header">
               <div class="panel-title">
                 <h3>Registrar Dívida ou Acordo</h3>
-                <p>Acompanhe o saldo devedor total, quanto já foi abatido e o impacto da parcela no mês.</p>
               </div>
               <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar">&#10005;</button>
             </div>
@@ -1006,7 +1001,6 @@
             <div class="drawer-header">
               <div class="panel-title">
                 <h3>Criar Caixinha</h3>
-                <p>Defina nome, descrição, valor mínimo mensal e o dia limite para alerta caso não deposite.</p>
               </div>
               <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar">&#10005;</button>
             </div>
@@ -1048,7 +1042,6 @@
             <div class="drawer-header">
               <div class="panel-title">
                 <h3>Registrar Depósito</h3>
-                <p>O valor guardado só é descontado do valor bruto após sua confirmação abaixo.</p>
               </div>
               <button type="button" class="drawer-close-btn" data-close-drawer aria-label="Fechar">&#10005;</button>
             </div>
@@ -1088,18 +1081,6 @@
 
       <!-- 6. DROPDOWN DE CONFIGURAÇÕES (HUB + SUB-TELAS EM DROPDOWN FLUTUANTE) -->
       <section id="settings-view" class="settings-dropdown-panel" role="dialog" aria-label="Configurações" aria-hidden="true">
-        <div class="settings-dropdown-topbar">
-          <div class="settings-dropdown-brand">
-            <span class="nav-custom-icon nav-icon-overview" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3" />
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-              </svg>
-            </span>
-            <strong>Configurações</strong>
-          </div>
-        </div>
-
         <div class="settings-dropdown-scroll">
         <!-- Hub Principal de Configurações -->
         <div id="settings-hub" class="settings-subview active">
@@ -1241,7 +1222,6 @@
                   <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
                   <span>Tamanho das Fontes</span>
                 </h3>
-                <p>Arraste as barras abaixo entre o mínimo e o máximo para regular cada classe de fonte do aplicativo. Veja no texto "Aaaaa" como ficará.</p>
               </div>
               <div style="display: flex; gap: 8px; flex-wrap: wrap">
                 <button id="reset-fonts-btn" type="button" class="btn btn-secondary btn-sm">
@@ -1571,6 +1551,6 @@
   <!-- Pré-visualização flutuante (Hover) das caixas de Resumo -->
   <div id="kpi-hover-tooltip" class="kpi-hover-tooltip" aria-hidden="true"></div>
 
-  <script type="module" src="./app.js?v=20261215d"></script>
+  <script type="module" src="./app.js?v=20261215e"></script>
 </body>
 </html>
