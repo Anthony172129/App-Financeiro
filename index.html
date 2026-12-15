@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261215b" />
+  <link rel="stylesheet" href="./styles.css?v=20261215c" />
 </head>
 <body>
   <div class="app-shell has-topbar-tabs">
@@ -435,7 +435,7 @@
       </section>
 
       <!-- 2. ÁREA DE CARTÕES -->
-      <section id="cards-view" class="view-section">
+      <section id="cards-view" class="view-section nav-surface-container">
         <div class="section-actions-bar">
           <button type="button" class="btn btn-primary" data-open-drawer="drawer-add-card">
             + Novo Cartão
@@ -475,7 +475,7 @@
       </section>
 
       <!-- 3A. ÁREA DE ENTRADAS -->
-      <section id="incomes-view" class="view-section">
+      <section id="incomes-view" class="view-section nav-surface-container">
         <div class="section-actions-bar">
           <button type="button" class="btn btn-primary" data-open-drawer="drawer-add-income">
             + Registrar Entrada
@@ -508,7 +508,7 @@
       </section>
 
       <!-- 3B. ÁREA DE SAÍDAS (REGISTRAR GASTOS) -->
-      <section id="pix-view" class="view-section">
+      <section id="pix-view" class="view-section nav-surface-container">
         <div class="section-actions-bar">
           <button type="button" class="btn btn-primary" data-open-drawer="drawer-add-pix">
             + Registrar Gasto
@@ -542,7 +542,7 @@
       </section>
 
       <!-- 4. ÁREA DE CONTROLE DE DÍVIDAS -->
-      <section id="debts-view" class="view-section">
+      <section id="debts-view" class="view-section nav-surface-container">
         <div class="section-actions-bar">
           <button type="button" class="btn btn-primary" data-open-drawer="drawer-add-debt">
             + Registrar Dívida ou Acordo
@@ -576,7 +576,7 @@
       </section>
 
       <!-- 5. ÁREA DE COFRINHO & RESERVAS FINANCEIRAS -->
-      <section id="vault-view" class="view-section">
+      <section id="vault-view" class="view-section nav-surface-container">
         <!-- KPI Strip do Cofrinho -->
         <div class="kpi-grid" style="margin-bottom: 20px">
           <div class="kpi-card">
@@ -1098,95 +1098,58 @@
             </span>
             <strong>Configurações</strong>
           </div>
-          <button id="close-settings-dropdown-btn" type="button" class="drawer-close-btn" aria-label="Fechar configurações">&#10005;</button>
         </div>
 
         <div class="settings-dropdown-scroll">
         <!-- Hub Principal de Configurações -->
         <div id="settings-hub" class="settings-subview active">
-          <div class="panel" style="margin-bottom: 0">
-            <div class="panel-header">
-              <div class="panel-title">
-                <h3>Central de Configurações</h3>
-                <p>Escolha abaixo qual categoria de configurações você deseja acessar ou personalizar.</p>
-              </div>
-            </div>
+          <div class="settings-list-menu">
+            <button type="button" class="settings-list-row" data-open-settings-sub="settings-user-hub-subview">
+              <span class="settings-list-icon nav-icon-overview" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <span class="settings-list-label">Usuário</span>
+              <span class="settings-list-arrow" aria-hidden="true">&#8250;</span>
+            </button>
 
-            <div class="settings-hub-grid">
-              <!-- Card 1: Usuário (engloba Dados do Usuário & Conta + Sair) -->
-              <div class="settings-option-card">
-                <div class="settings-option-icon nav-icon-overview">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </div>
-                <div class="settings-option-body">
-                  <h4>Usuário</h4>
-                  <p>Acesse os dados do usuário e conta ou encerre a sessão no dispositivo.</p>
-                </div>
-                <button type="button" class="btn btn-primary" data-open-settings-sub="settings-user-hub-subview">
-                  Abrir Usuário &#8594;
-                </button>
-              </div>
-
-              <!-- Card 2: Design e Aparência da Página (engloba Fontes + Cores + futuras opções de design) -->
-              <div class="settings-option-card">
-                <div class="settings-option-icon nav-icon-pix">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                </div>
-                <div class="settings-option-body">
-                  <h4>Design &amp; Aparência da Página</h4>
-                  <p>Personalize todo o visual do aplicativo: tamanho das fontes de texto, paleta de cores (botões, caixas, textos e fundos).</p>
-                </div>
-                <button type="button" class="btn btn-primary" data-open-settings-sub="settings-design-subview">
-                  Personalizar Design da Página &#8594;
-                </button>
-              </div>
-            </div>
+            <button type="button" class="settings-list-row" data-open-settings-sub="settings-design-subview">
+              <span class="settings-list-icon nav-icon-pix" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </span>
+              <span class="settings-list-label">Design &amp; Aparência da Página</span>
+              <span class="settings-list-arrow" aria-hidden="true">&#8250;</span>
+            </button>
           </div>
         </div>
 
         <!-- Sub-view 1: Categoria Usuário (Dados do Usuário & Conta + Sair) -->
         <div id="settings-user-hub-subview" class="settings-subview">
-          <div class="panel" style="margin-bottom: 0">
-            <div class="panel-header">
-              <div class="panel-title">
-                <h3 class="heading-with-icon">
-                  <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  <span>Usuário</span>
-                </h3>
-                <p>Gerencie os dados da sua conta ou encerre sua sessão atual.</p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" data-back-settings-hub>
-                &#8592; Voltar às Configurações
-              </button>
-            </div>
+          <div class="settings-sub-header">
+            <button type="button" class="btn btn-secondary btn-sm" data-back-settings-hub>
+              &#8592; Voltar
+            </button>
+            <strong class="heading-with-icon">
+              <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Usuário</span>
+            </strong>
+          </div>
 
-            <div class="settings-hub-grid">
-              <div class="settings-option-card">
-                <div class="settings-option-icon nav-icon-overview">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                </div>
-                <div class="settings-option-body">
-                  <h4>Dados do Usuário &amp; Conta</h4>
-                  <p>Edite seu nome de exibição, idade, telefone (WhatsApp) ou redefina os lançamentos da sua conta.</p>
-                </div>
-                <button type="button" class="btn btn-primary" data-open-settings-sub="settings-profile-subview">
-                  Abrir Dados do Usuário &#8594;
-                </button>
-              </div>
+          <div class="settings-list-menu">
+            <button type="button" class="settings-list-row" data-open-settings-sub="settings-profile-subview">
+              <span class="settings-list-icon nav-icon-overview" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <span class="settings-list-label">Dados do Usuário &amp; Conta</span>
+              <span class="settings-list-arrow" aria-hidden="true">&#8250;</span>
+            </button>
 
-              <div class="settings-option-card">
-                <div class="settings-option-icon nav-icon-debts">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                </div>
-                <div class="settings-option-body">
-                  <h4>Sair da Conta</h4>
-                  <p>Encerre sua sessão atual neste dispositivo e volte para a tela de login.</p>
-                </div>
-                <button id="user-logout-btn" type="button" class="btn btn-danger" title="Sair da conta">
-                  Sair
-                </button>
-              </div>
-            </div>
+            <button id="user-logout-btn" type="button" class="settings-list-row danger" title="Sair da conta">
+              <span class="settings-list-icon nav-icon-debts" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              </span>
+              <span class="settings-list-label">Sair</span>
+              <span class="settings-list-arrow" aria-hidden="true">&#8250;</span>
+            </button>
           </div>
         </div>
 
@@ -1273,49 +1236,32 @@
 
         <!-- Sub-view 2: Hub de Design & Aparência da Página -->
         <div id="settings-design-subview" class="settings-subview">
-          <div class="panel" style="margin-bottom: 24px">
-            <div class="panel-header">
-              <div class="panel-title">
-                <h3 class="heading-with-icon">
-                  <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                  <span>Design &amp; Aparência da Página</span>
-                </h3>
-                <p>Escolha qual aspecto visual do aplicativo você deseja ajustar.</p>
-              </div>
-              <button type="button" class="btn btn-secondary btn-sm" data-back-settings-hub>
-                &#8592; Voltar às Configurações
-              </button>
-            </div>
+          <div class="settings-sub-header">
+            <button type="button" class="btn btn-secondary btn-sm" data-back-settings-hub>
+              &#8592; Voltar
+            </button>
+            <strong class="heading-with-icon">
+              <svg class="inline-ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              <span>Design &amp; Aparência</span>
+            </strong>
+          </div>
 
-            <div class="settings-hub-grid">
-              <!-- Opção Design 1: Tamanho das Fontes -->
-              <div class="settings-option-card">
-                <div class="settings-option-icon nav-icon-cards">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
-                </div>
-                <div class="settings-option-body">
-                  <h4>Tamanho das Fontes de Texto</h4>
-                  <p>Regule com botões de arraste o tamanho de títulos, textos/labels, botões, campos de digitação e valores em R$ com prévia "Aaaaa".</p>
-                </div>
-                <button type="button" class="btn btn-primary" data-open-settings-sub="settings-fonts-subview">
-                  Ajustar Tamanho das Fontes &#8594;
-                </button>
-              </div>
+          <div class="settings-list-menu">
+            <button type="button" class="settings-list-row" data-open-settings-sub="settings-fonts-subview">
+              <span class="settings-list-icon nav-icon-cards" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+              </span>
+              <span class="settings-list-label">Tamanho das Fontes de Texto</span>
+              <span class="settings-list-arrow" aria-hidden="true">&#8250;</span>
+            </button>
 
-              <!-- Opção Design 2: Paleta de Cores do Aplicativo -->
-              <div class="settings-option-card">
-                <div class="settings-option-icon nav-icon-pix">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
-                </div>
-                <div class="settings-option-body">
-                  <h4>Paleta de Cores do Aplicativo</h4>
-                  <p>Mude as cores do site inteiro: botões, caixas/containers, campos de texto, fundo da página e cores de letras.</p>
-                </div>
-                <button type="button" class="btn btn-primary" data-open-settings-sub="settings-colors-subview">
-                  Alterar Paleta de Cores &#8594;
-                </button>
-              </div>
-            </div>
+            <button type="button" class="settings-list-row" data-open-settings-sub="settings-colors-subview">
+              <span class="settings-list-icon nav-icon-pix" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+              </span>
+              <span class="settings-list-label">Paleta de Cores do Aplicativo</span>
+              <span class="settings-list-arrow" aria-hidden="true">&#8250;</span>
+            </button>
           </div>
         </div>
 
@@ -1793,6 +1739,6 @@
   <!-- Pré-visualização flutuante (Hover) das caixas de Resumo -->
   <div id="kpi-hover-tooltip" class="kpi-hover-tooltip" aria-hidden="true"></div>
 
-  <script type="module" src="./app.js?v=20261215b"></script>
+  <script type="module" src="./app.js?v=20261215c"></script>
 </body>
 </html>
