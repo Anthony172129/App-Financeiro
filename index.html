@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=20261204d" />
+  <link rel="stylesheet" href="./styles.css?v=20261215a" />
 </head>
 <body>
   <div class="app-shell">
@@ -63,7 +63,7 @@
                     <circle cx="12" cy="12" r="3" />
                   </svg>
                 </span>
-                <span>Ciclo do Dinheiro</span>
+                <span>Ciclo</span>
               </button>
             </li>
             <li>
@@ -143,12 +143,7 @@
     <!-- Main Content -->
     <main class="main-content">
       <!-- Top Bar -->
-      <header class="topbar">
-        <div class="page-header">
-          <h2>Painel do Ciclo Financeiro</h2>
-          <p>Acompanhe entradas, saídas, cartões, dívidas e cofrinhos em um único lugar.</p>
-        </div>
-
+      <header class="topbar topbar-compact">
         <div class="topbar-controls">
           <div class="month-picker">
             <button id="prev-month-btn" title="Mês anterior" aria-label="Mês anterior">&#9664;</button>
@@ -158,9 +153,9 @@
         </div>
       </header>
 
-      <!-- 1. TELA INICIAL: CICLO DO DINHEIRO (TOP TABS) -->
+      <!-- 1. TELA INICIAL: CICLO (TOP TABS) -->
       <section id="overview-view" class="view-section active">
-        <div class="cycle-top-tabs" role="tablist" aria-label="Seções do Ciclo do Dinheiro">
+        <div class="cycle-top-tabs" role="tablist" aria-label="Seções do Ciclo">
           <button type="button" class="cycle-top-tab active" role="tab" aria-selected="true" aria-controls="cycle-box-kpis" data-cycle-tab="cycle-box-kpis">
             <span class="cycle-top-tab-icon income" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -179,17 +174,7 @@
                 <line x1="3" y1="10" x2="21" y2="10" />
               </svg>
             </span>
-            <span>Exibir Saídas</span>
-          </button>
-
-          <button type="button" class="cycle-top-tab" role="tab" aria-selected="false" aria-controls="cycle-box-pie" data-cycle-tab="cycle-box-pie">
-            <span class="cycle-top-tab-icon pix" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
-                <path d="M22 12A10 10 0 0 0 12 2v10z" />
-              </svg>
-            </span>
-            <span>Gráfico</span>
+            <span>Saídas</span>
           </button>
 
           <button type="button" class="cycle-top-tab" role="tab" aria-selected="false" aria-controls="cycle-box-xray" data-cycle-tab="cycle-box-xray">
@@ -217,7 +202,7 @@
         </div>
 
         <div class="cycle-tab-panels">
-          <!-- ABA 1: Resumo & Indicadores do Ciclo Mensal -->
+          <!-- ABA 1: Resumo & Indicadores do Ciclo Mensal + Gráfico -->
           <div id="cycle-box-kpis" class="panel overview-topic-box active" role="tabpanel" data-cycle-box="cycle-box-kpis">
             <div class="topic-box-header">
               <div class="topic-box-heading">
@@ -228,7 +213,7 @@
                 </div>
                 <div class="panel-title">
                   <h3>Resumo de Indicadores do Mês</h3>
-                  <p>Balanço entre entradas, saídas diretas, faturas de cartões e saldo livre.</p>
+                  <p>Balanço entre entradas, gastos totais, faturas de cartões e saldo livre.</p>
                 </div>
               </div>
               <div class="topic-box-right">
@@ -237,74 +222,149 @@
             </div>
 
             <div class="topic-box-body">
-              <div class="kpi-grid" style="margin-bottom: 0" aria-label="Indicadores Principais do Mês">
-                <div class="kpi-card">
+              <div class="kpi-grid kpi-grid-dropdowns" style="margin-bottom: 0" aria-label="Indicadores Principais do Mês">
+                <div class="kpi-card kpi-card-dropdown" role="button" tabindex="0" aria-expanded="false" data-kpi-dropdown="income">
                   <div class="kpi-top">
                     <span>Lucro / Entradas (Teto)</span>
-                    <div class="kpi-icon income">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
-                        <polyline points="17 6 23 6 23 12" />
-                      </svg>
+                    <div class="kpi-top-right">
+                      <div class="kpi-icon income">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                          <polyline points="17 6 23 6 23 12" />
+                        </svg>
+                      </div>
+                      <span class="kpi-dropdown-chevron" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </span>
                     </div>
                   </div>
                   <div id="kpi-income" class="kpi-value">R$ 0,00</div>
                   <div class="kpi-sub">
                     <span id="kpi-income-sub">0 entradas no mês</span>
                   </div>
+                  <div id="kpi-dropdown-income" class="kpi-dropdown-list" aria-hidden="true"></div>
                 </div>
 
-                <div class="kpi-card">
+                <div class="kpi-card kpi-card-dropdown" role="button" tabindex="0" aria-expanded="false" data-kpi-dropdown="expenses">
                   <div class="kpi-top">
-                    <span>Gastos Fora de Cartão (Saídas)</span>
-                    <div class="kpi-icon pix">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                      </svg>
+                    <span>Gastos</span>
+                    <div class="kpi-top-right">
+                      <div class="kpi-icon pix">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                        </svg>
+                      </div>
+                      <span class="kpi-dropdown-chevron" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </span>
                     </div>
                   </div>
                   <div id="kpi-pix" class="kpi-value">R$ 0,00</div>
                   <div class="kpi-sub">
                     <span id="kpi-pix-sub">0% das entradas</span>
                   </div>
+                  <div id="kpi-dropdown-expenses" class="kpi-dropdown-list" aria-hidden="true"></div>
                 </div>
 
-                <div class="kpi-card">
+                <div class="kpi-card kpi-card-dropdown" role="button" tabindex="0" aria-expanded="false" data-kpi-dropdown="cards">
                   <div class="kpi-top">
                     <span>Faturas de Cartões</span>
-                    <div class="kpi-icon cards">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="2" y="5" width="20" height="14" rx="2" />
-                        <line x1="2" y1="10" x2="22" y2="10" />
-                      </svg>
+                    <div class="kpi-top-right">
+                      <div class="kpi-icon cards">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="5" width="20" height="14" rx="2" />
+                          <line x1="2" y1="10" x2="22" y2="10" />
+                        </svg>
+                      </div>
+                      <span class="kpi-dropdown-chevron" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </span>
                     </div>
                   </div>
                   <div id="kpi-cards" class="kpi-value">R$ 0,00</div>
                   <div class="kpi-sub">
                     <span id="kpi-cards-sub">0% das entradas</span>
                   </div>
+                  <div id="kpi-dropdown-cards" class="kpi-dropdown-list" aria-hidden="true"></div>
                 </div>
 
-                <div class="kpi-card">
+                <div class="kpi-card kpi-card-dropdown" role="button" tabindex="0" aria-expanded="false" data-kpi-dropdown="net">
                   <div class="kpi-top">
                     <span>Saldo Livre (Sobra Real)</span>
-                    <div class="kpi-icon net">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                        <path d="M9 12l2 2 4-4" />
-                      </svg>
+                    <div class="kpi-top-right">
+                      <div class="kpi-icon net">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                          <path d="M9 12l2 2 4-4" />
+                        </svg>
+                      </div>
+                      <span class="kpi-dropdown-chevron" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                      </span>
                     </div>
                   </div>
                   <div id="kpi-net" class="kpi-value">R$ 0,00</div>
                   <div class="kpi-sub">
                     <span id="kpi-net-sub">0% da renda comprometida</span>
                   </div>
+                  <div id="kpi-dropdown-net" class="kpi-dropdown-list" aria-hidden="true"></div>
                 </div>
+              </div>
+
+              <!-- Gráfico do Ciclo do Dinheiro (movido para Resumo abaixo das caixas) -->
+              <div class="resumo-chart-section">
+                <div class="resumo-chart-header">
+                  <div class="topic-box-heading">
+                    <div class="topic-box-icon pix">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                      </svg>
+                    </div>
+                    <div class="panel-title">
+                      <h3>Gráfico do Ciclo do Dinheiro</h3>
+                      <p>Distribuição visual das entradas (100%), gastos, cofrinhos e sobra real.</p>
+                    </div>
+                  </div>
+                  <div class="topic-box-right">
+                    <span id="box-badge-pie" class="nav-badge">0% comprometido</span>
+                  </div>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; margin-bottom: 14px">
+                  <div class="segmented-control">
+                    <button id="pie-mode-origin-btn" class="active" data-pie-mode="origin">Por Origem</button>
+                    <button id="pie-mode-category-btn" data-pie-mode="category">Por Categoria</button>
+                  </div>
+                </div>
+
+                <div class="pie-layout">
+                  <div class="pie-stage">
+                    <svg id="cycle-pie-svg" class="pie-svg" viewBox="0 0 200 200"></svg>
+                    <div class="pie-center-info">
+                      <span id="pie-center-label" class="pie-center-badge">Entradas (Teto 100%)</span>
+                      <div id="pie-center-value" class="pie-center-amount">R$ 0,00</div>
+                      <span id="pie-center-sub" class="pie-center-sub">Livre: R$ 0,00</span>
+                    </div>
+                  </div>
+
+                  <div id="cycle-pie-legend" class="pie-legend"></div>
+                </div>
+
+                <div id="deficit-banner" class="deficit-banner" style="display: none"></div>
               </div>
             </div>
           </div>
 
-          <!-- ABA 2: Exibir Saídas (Carrossel de até 4 itens simultâneos com botão para expandir todos) -->
+          <!-- ABA 2: Saídas (Carrossel de até 4 itens simultâneos com botão para expandir todos) -->
           <div id="cycle-box-schedule" class="panel overview-topic-box schedule-section" role="tabpanel" data-cycle-box="cycle-box-schedule">
             <div class="topic-box-header">
               <div class="topic-box-heading">
@@ -318,7 +378,7 @@
                   </svg>
                 </div>
                 <div class="panel-title">
-                  <h3>Exibir Saídas</h3>
+                  <h3>Saídas</h3>
                   <p>Carrossel de faturas, dívidas, cofrinhos e saídas por ordem de data.</p>
                 </div>
               </div>
@@ -339,51 +399,6 @@
               </div>
               <div id="due-schedule-grid" class="kpi-grid schedule-cards-grid schedule-carousel-mode"></div>
               <div id="schedule-carousel-dots" class="schedule-carousel-dots"></div>
-            </div>
-          </div>
-
-          <!-- ABA 3: Gráfico do Ciclo do Dinheiro -->
-          <div id="cycle-box-pie" class="panel overview-topic-box" role="tabpanel" data-cycle-box="cycle-box-pie">
-            <div class="topic-box-header">
-              <div class="topic-box-heading">
-                <div class="topic-box-icon pix">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
-                    <path d="M22 12A10 10 0 0 0 12 2v10z" />
-                  </svg>
-                </div>
-                <div class="panel-title">
-                  <h3>Gráfico do Ciclo do Dinheiro</h3>
-                  <p>Distribuição visual das entradas (100%), gastos, cofrinhos e sobra real.</p>
-                </div>
-              </div>
-              <div class="topic-box-right">
-                <span id="box-badge-pie" class="nav-badge">Teto: R$ 0,00</span>
-              </div>
-            </div>
-
-            <div class="topic-box-body">
-              <div style="display: flex; justify-content: flex-end; margin-bottom: 14px">
-                <div class="segmented-control">
-                  <button id="pie-mode-origin-btn" class="active" data-pie-mode="origin">Por Origem</button>
-                  <button id="pie-mode-category-btn" data-pie-mode="category">Por Categoria</button>
-                </div>
-              </div>
-
-              <div class="pie-layout">
-                <div class="pie-stage">
-                  <svg id="cycle-pie-svg" class="pie-svg" viewBox="0 0 200 200"></svg>
-                  <div class="pie-center-info">
-                    <span id="pie-center-label" class="pie-center-badge">Entradas (Teto 100%)</span>
-                    <div id="pie-center-value" class="pie-center-amount">R$ 0,00</div>
-                    <span id="pie-center-sub" class="pie-center-sub">Livre: R$ 0,00</span>
-                  </div>
-                </div>
-
-                <div id="cycle-pie-legend" class="pie-legend"></div>
-              </div>
-
-              <div id="deficit-banner" class="deficit-banner" style="display: none"></div>
             </div>
           </div>
 
@@ -1733,6 +1748,9 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=20261204d"></script>
+  <!-- Pré-visualização flutuante (Hover) das caixas de Resumo -->
+  <div id="kpi-hover-tooltip" class="kpi-hover-tooltip" aria-hidden="true"></div>
+
+  <script type="module" src="./app.js?v=20261215a"></script>
 </body>
 </html>

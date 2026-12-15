@@ -7,7 +7,7 @@
    suporte offline sem interferir no Firebase.
    ========================================================= */
 
-const CACHE_NAME = 'ciclo-financeiro-v4';
+const CACHE_NAME = 'ciclo-financeiro-v5';
 
 const APP_SHELL_ASSETS = [
   './',

@@ -755,7 +755,7 @@ const CUSTOM_TOPIC_SVGS = {
 };
 
 const SECTION_META_MAP = {
-  'overview-view': { title: 'Ciclo do Dinheiro', iconClass: 'nav-icon-overview', svg: CUSTOM_TOPIC_SVGS.overview },
+  'overview-view': { title: 'Ciclo', iconClass: 'nav-icon-overview', svg: CUSTOM_TOPIC_SVGS.overview },
   'cards-view': { title: 'Cartões', iconClass: 'nav-icon-cards', svg: CUSTOM_TOPIC_SVGS.cards },
   'incomes-view': { title: 'Entradas', iconClass: 'nav-icon-incomes', svg: CUSTOM_TOPIC_SVGS.incomes },
   'pix-view': { title: 'Saídas', iconClass: 'nav-icon-pix', svg: CUSTOM_TOPIC_SVGS.pix },
@@ -1151,6 +1151,127 @@ function selectCycleTab(tabId) {
   }
 }
 
+let kpiDropdownData = {
+  income: [],
+  expenses: [],
+  cards: [],
+  net: []
+};
+
+function escapeHtmlSafe(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderKpiDropdownLists(summary) {
+  const {
+    totalIncome,
+    totalPix,
+    totalCards,
+    totalDebtMonth,
+    totalVaultMonth,
+    freeBalance,
+    incomes,
+    pixExpenses,
+    cardDebitExpenses,
+    cardCreditExpenses,
+    activeDebts,
+    vaultDepositsMonth
+  } = summary;
+
+  const incomeItems = incomes
+    .filter((i) => !i.skipped)
+    .map((i) => ({
+      name: i.description || 'Entrada',
+      value: formatBRL(Number(i.amount || 0)),
+      rawValue: Number(i.amount || 0),
+      valClass: 'positive'
+    }))
+    .sort((a, b) => b.rawValue - a.rawValue);
+
+  const expenseItems = [
+    ...pixExpenses.map((p) => ({
+      name: p.description || 'Saída',
+      value: formatBRL(Number(p.amount || 0)),
+      rawValue: Number(p.amount || 0),
+      valClass: 'negative'
+    })),
+    ...cardDebitExpenses.map((c) => ({
+      name: c.description || 'Débito',
+      value: formatBRL(Number(c.amount || 0)),
+      rawValue: Number(c.amount || 0),
+      valClass: 'negative'
+    })),
+    ...cardCreditExpenses.map((c) => ({
+      name: c.description || 'Compra no Cartão',
+      value: formatBRL(Number(c.amount || 0)),
+      rawValue: Number(c.amount || 0),
+      valClass: 'negative'
+    })),
+    ...activeDebts.map((d) => ({
+      name: d.title || 'Parcela de Dívida',
+      value: formatBRL(Number(d.monthlyInstallment || 0)),
+      rawValue: Number(d.monthlyInstallment || 0),
+      valClass: 'negative'
+    })),
+    ...vaultDepositsMonth.map((m) => {
+      const g = (state.vaultGoals || []).find((x) => x.id === m.goalId);
+      return {
+        name: m.description || (g ? `Cofrinho: ${g.name}` : 'Depósito em Cofrinho'),
+        value: formatBRL(Number(m.amount || 0)),
+        rawValue: Number(m.amount || 0),
+        valClass: ''
+      };
+    })
+  ].sort((a, b) => b.rawValue - a.rawValue);
+
+  const cardItems = cardCreditExpenses
+    .map((c) => ({
+      name: c.description || 'Compra no Cartão',
+      value: formatBRL(Number(c.amount || 0)),
+      rawValue: Number(c.amount || 0),
+      valClass: 'negative'
+    }))
+    .sort((a, b) => b.rawValue - a.rawValue);
+
+  const netItems = [
+    { name: 'Entradas', value: `+ ${formatBRL(totalIncome)}`, valClass: 'positive' },
+    ...(totalPix > 0 ? [{ name: 'Saídas diretas (Pix/Débito)', value: `- ${formatBRL(totalPix)}`, valClass: 'negative' }] : []),
+    ...(totalCards > 0 ? [{ name: 'Faturas de Cartões', value: `- ${formatBRL(totalCards)}`, valClass: 'negative' }] : []),
+    ...(totalDebtMonth > 0 ? [{ name: 'Parcelas de Dívidas', value: `- ${formatBRL(totalDebtMonth)}`, valClass: 'negative' }] : []),
+    ...(totalVaultMonth > 0 ? [{ name: 'Cofrinhos (Guardado)', value: `- ${formatBRL(totalVaultMonth)}`, valClass: '' }] : []),
+    { name: 'Saldo Livre', value: formatBRL(freeBalance), valClass: freeBalance >= 0 ? 'positive' : 'negative' }
+  ];
+
+  kpiDropdownData = {
+    income: incomeItems,
+    expenses: expenseItems,
+    cards: cardItems,
+    net: netItems
+  };
+
+  Object.entries(kpiDropdownData).forEach(([key, items]) => {
+    const container = document.getElementById(`kpi-dropdown-${key}`);
+    if (!container) return;
+    if (!items.length) {
+      container.innerHTML = `<div class="kpi-dropdown-empty">Nenhum lançamento neste mês.</div>`;
+      return;
+    }
+    container.innerHTML = items
+      .map(
+        (item) => `
+      <div class="kpi-dropdown-item">
+        <span class="kpi-dropdown-item-name">${escapeHtmlSafe(item.name)}</span>
+        <span class="kpi-dropdown-item-val ${item.valClass || ''}">${escapeHtmlSafe(item.value)}</span>
+      </div>`
+      )
+      .join('');
+  });
+}
+
 // Render Overview & Recent Transactions
 function renderOverview(summary) {
   const { totalIncome, totalPix, totalCards, totalDebtMonth, totalVaultMonth, totalExpenses, freeBalance } = summary;
@@ -1158,9 +1279,9 @@ function renderOverview(summary) {
   document.getElementById('kpi-income').textContent = formatBRL(totalIncome);
   document.getElementById('kpi-income-sub').textContent = `${summary.incomes.filter((i) => !i.skipped).length} entrada(s) no mês`;
 
-  document.getElementById('kpi-pix').textContent = formatBRL(totalPix);
-  const pixPct = totalIncome > 0 ? Math.round((totalPix / totalIncome) * 100) : 0;
-  document.getElementById('kpi-pix-sub').textContent = `${pixPct}% das entradas`;
+  document.getElementById('kpi-pix').textContent = formatBRL(totalExpenses);
+  const expensesPct = totalIncome > 0 ? Math.round((totalExpenses / totalIncome) * 100) : 0;
+  document.getElementById('kpi-pix-sub').textContent = `${expensesPct}% das entradas`;
 
   document.getElementById('kpi-cards').textContent = formatBRL(totalCards);
   const cardsPct = totalIncome > 0 ? Math.round((totalCards / totalIncome) * 100) : 0;
@@ -1171,6 +1292,8 @@ function renderOverview(summary) {
   netEl.style.color = freeBalance >= 0 ? 'var(--emerald)' : 'var(--coral)';
   const committedPct = totalIncome > 0 ? Math.round((totalExpenses / totalIncome) * 100) : 0;
   document.getElementById('kpi-net-sub').textContent = `${committedPct}% da renda comprometida`;
+
+  renderKpiDropdownLists(summary);
 
   const badgeKpis = document.getElementById('box-badge-kpis');
   if (badgeKpis) {
@@ -1183,7 +1306,7 @@ function renderOverview(summary) {
     badgePie.textContent = `${committedPct}% comprometido`;
   }
 
-  // Renderiza "Exibir Saídas" ordenado por data
+  // Renderiza "Saídas" ordenado por data
   renderDueScheduleCards(summary);
 
   // Render Pie Chart
@@ -2280,15 +2403,123 @@ function updateFirebaseStatusBadge() {
   }
 }
 
+function setupKpiDropdownsAndHover() {
+  const cards = document.querySelectorAll('.kpi-card-dropdown[data-kpi-dropdown]');
+  const tooltip = document.getElementById('kpi-hover-tooltip');
+  const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const hideTooltip = () => {
+    if (!tooltip) return;
+    tooltip.classList.remove('visible');
+    tooltip.setAttribute('aria-hidden', 'true');
+  };
+
+  const positionTooltip = (clientX, clientY) => {
+    if (!tooltip) return;
+    const offset = 14;
+    const rect = tooltip.getBoundingClientRect();
+    const tipW = rect.width || 235;
+    const tipH = rect.height || 90;
+    let left = clientX + offset;
+    let top = clientY + offset;
+
+    if (left + tipW > window.innerWidth - 12) {
+      left = Math.max(12, clientX - tipW - offset);
+    }
+    if (top + tipH > window.innerHeight - 12) {
+      top = Math.max(12, clientY - tipH - offset);
+    }
+
+    tooltip.style.left = `${left}px`;
+    tooltip.style.top = `${top}px`;
+  };
+
+  const renderTooltipFor = (key) => {
+    if (!tooltip) return;
+    const items = kpiDropdownData[key] || [];
+    if (!items.length) {
+      tooltip.innerHTML = `<div class="kpi-hover-more" style="margin-top:0;padding-top:0;border-top:none">Nenhum item neste mês</div>`;
+      return;
+    }
+
+    const preview = items.slice(0, 3);
+    const remaining = items.length - preview.length;
+    const rowsHtml = preview
+      .map(
+        (item) => `
+      <div class="kpi-hover-row">
+        <span class="kpi-hover-row-name">${escapeHtmlSafe(item.name)}</span>
+        <span class="kpi-hover-row-val">${escapeHtmlSafe(item.value)}</span>
+      </div>`
+      )
+      .join('');
+
+    const footerText =
+      remaining > 0
+        ? `+${remaining} item(ns) • clique para ver todos`
+        : 'Clique na caixa para expandir';
+
+    tooltip.innerHTML = `${rowsHtml}<div class="kpi-hover-more">${footerText}</div>`;
+  };
+
+  const toggleCard = (card) => {
+    const isOpen = card.classList.toggle('open');
+    card.setAttribute('aria-expanded', String(isOpen));
+    const listEl = card.querySelector('.kpi-dropdown-list');
+    if (listEl) listEl.setAttribute('aria-hidden', String(!isOpen));
+    hideTooltip();
+    if (!isOpen) card.blur();
+  };
+
+  cards.forEach((card) => {
+    const key = card.getAttribute('data-kpi-dropdown');
+
+    card.addEventListener('click', () => toggleCard(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleCard(card);
+      }
+    });
+
+    card.addEventListener('mouseenter', (e) => {
+      if (!canHover() || card.classList.contains('open')) return;
+      renderTooltipFor(key);
+      if (tooltip) {
+        tooltip.classList.add('visible');
+        tooltip.setAttribute('aria-hidden', 'false');
+        positionTooltip(e.clientX, e.clientY);
+      }
+    });
+
+    card.addEventListener('mousemove', (e) => {
+      if (!canHover() || card.classList.contains('open')) {
+        hideTooltip();
+        return;
+      }
+      if (tooltip && tooltip.classList.contains('visible')) {
+        positionTooltip(e.clientX, e.clientY);
+      }
+    });
+
+    card.addEventListener('mouseleave', hideTooltip);
+  });
+
+  window.addEventListener('scroll', hideTooltip, { passive: true });
+}
+
 // Setup Event Listeners
 function initApp() {
-  // Top Tabs em Ciclo do Dinheiro
+  // Top Tabs em Ciclo
   document.querySelectorAll('[data-cycle-tab]').forEach((tabBtn) => {
     tabBtn.addEventListener('click', () => {
       const tabId = tabBtn.getAttribute('data-cycle-tab');
       if (tabId) selectCycleTab(tabId);
     });
   });
+
+  // Caixas KPI como Dropdown + Pré-visualização flutuante no Hover
+  setupKpiDropdownsAndHover();
 
   // Modal Global de Confirmação nas Decisões
   const decisionBackdrop = document.getElementById('decision-confirm-backdrop');
